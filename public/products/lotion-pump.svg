@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 mx-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none">
+            <path d="M35 16H62C65 16 67 18 67 20V22H45V26H35V16Z" fill="#0284C7"/>
+            <rect x="46" y="22" width="8" height="12" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+            <rect x="36" y="34" width="28" height="14" rx="2.5" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.2"/>
+            <line x1="41" y1="34" x2="41" y2="48" stroke="#7DD3FC" stroke-width="1.5"/>
+            <line x1="47" y1="34" x2="47" y2="48" stroke="#7DD3FC" stroke-width="1.5"/>
+            <line x1="53" y1="34" x2="53" y2="48" stroke="#7DD3FC" stroke-width="1.5"/>
+            <line x1="59" y1="34" x2="59" y2="48" stroke="#7DD3FC" stroke-width="1.5"/>
+            <path d="M48 48V86L52 90" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>

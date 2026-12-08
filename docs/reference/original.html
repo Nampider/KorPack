@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KorPack | Enterprise Wholesale Bottles, Caps & Packaging Solutions</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono for SKUs/specs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ice: {
+              50: '#F8FBFF',
+              100: '#F0F7FF',
+              200: '#E0F2FE',
+              300: '#BAE6FD',
+            },
+            kor: {
+              500: '#0EA5E9',
+              600: '#0284C7',
+              700: '#0369A1',
+              800: '#075985',
+              900: '#0C4A6E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar & crisp tabular numbers */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-900 selection:bg-sky-100 selection:text-sky-900">
+
+  <!-- TOP UTILITY & ENTERPRISE NOTICE BAR -->
+  <div class="bg-[#F4F9FE] text-xs text-slate-600">
+    <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-2 font-medium text-sky-800">
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+          Direct Factory Bulk Supply: Seoul • Los Angeles • Busan Port
+        </span>
+        <span class="hidden md:inline text-slate-300">•</span>
+        <span class="hidden md:inline text-slate-500">ISO 9001 &amp; FDA Food/Cosmetic Grade Certified</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button onclick="navigateTo('contact')" class="hover:text-sky-700 font-medium transition-colors">Request Free Sample Kit</button>
+        <span id="topAccountStatus" class="text-slate-600">B2B Wholesale Portal</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100">
+    <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12">
+      <div class="flex items-center justify-between h-18 sm:h-20 gap-6">
+        
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="navigateTo('home')">
+          <div class="w-10 h-10 rounded-xl bg-sky-600 flex items-center justify-center shadow-sm">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6v3H9V3z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 9a2 2 0 012-2h6a2 2 0 012 2v10a2 2 0 01-2 2H9a2 2 0 01-2-2V9z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 13h4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xl font-extrabold tracking-tight text-slate-900">Kor<span class="text-sky-600">Pack</span></span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EAF3FC] text-sky-700">B2B</span>
+            </div>
+            <p class="text-[11px] text-slate-500 hidden sm:block leading-none mt-0.5">Bulk Bottles, Caps &amp; Closures</p>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Links (Desktop) -->
+        <nav class="hidden lg:flex items-center gap-2">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-sky-700 bg-[#F4F9FE] transition-all">
+            Home
+          </button>
+          <button onclick="navigateTo('catalog')" data-nav="catalog" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-sky-700 hover:bg-[#F4F9FE] transition-all">
+            Bulk Catalog
+          </button>
+          <button onclick="navigateTo('reorder')" data-nav="reorder" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-sky-700 hover:bg-[#F4F9FE] transition-all flex items-center gap-2">
+            <span>Order Again</span>
+            <span id="navPoCount" class="text-[11px] px-2 py-0.5 rounded-full bg-[#EAF3FC] text-sky-700 font-semibold">3</span>
+          </button>
+          <button onclick="navigateTo('contact')" data-nav="contact" class="nav-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-sky-700 hover:bg-[#F4F9FE] transition-all">
+            Contact &amp; Custom Quote
+          </button>
+        </nav>
+
+        <!-- Right Action Controls: Search Trigger, Account, Bulk Cart -->
+        <div class="flex items-center gap-3">
+          <!-- Quick Search Button -->
+          <button onclick="navigateTo('catalog'); setTimeout(() => document.getElementById('catalogSearchInput')?.focus(), 100);" class="hidden xl:flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-[#F4F9FE] text-slate-500 text-xs transition-all">
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <span>Search SKU, 24/410, PET...</span>
+          </button>
+
+          <!-- Auth / Account Button -->
+          <button id="headerAuthBtn" onclick="navigateTo('auth')" class="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-[#F4F9FE] text-slate-700 hover:text-sky-700 text-sm font-semibold transition-all">
+            <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span id="headerAuthText">Sign In</span>
+          </button>
+
+          <!-- Bulk Cart / PO Drawer Button -->
+          <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold shadow-sm transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span class="hidden sm:inline">Bulk Order</span>
+            <span id="cartBadgeCount" class="px-2 py-0.5 text-xs font-bold rounded-lg bg-white text-sky-700 tabular-nums">2</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-[#F4F9FE]" aria-label="Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-slate-100 space-y-1">
+        <button onclick="navigateTo('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-semibold text-sky-700 bg-[#F4F9FE]">Home</button>
+        <button onclick="navigateTo('catalog'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-[#F4F9FE]">Bulk Product Catalog</button>
+        <button onclick="navigateTo('reorder'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-[#F4F9FE]">Order Again (Past POs)</button>
+        <button onclick="navigateTo('contact'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-[#F4F9FE]">Contact Us &amp; Custom Quotes</button>
+        <button onclick="navigateTo('auth'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium text-sky-700 hover:bg-[#F4F9FE]">Corporate Sign In / Register</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT VIEWPORT -->
+  <main class="flex-grow">
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: HOME PAGE                                                     -->
+    <!-- ===================================================================== -->
+    <section id="view-home" class="view-section fade-in">
+      
+      <!-- CLEAN & DECLUTTERED WIDE HERO SECTION -->
+      <div class="bg-[#F4F9FE]">
+        <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12 py-14 sm:py-20">
+          <div class="grid lg:grid-cols-12 gap-12 xl:gap-16 items-center">
+            
+            <!-- Left Hero Copy (Streamlined & Easy to Scan) -->
+            <div class="lg:col-span-7 space-y-7">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white text-xs font-semibold text-sky-700 shadow-xs">
+                <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                <span>Factory-Direct Wholesale Packaging</span>
+              </div>
+
+              <h1 class="text-4xl sm:text-5xl xl:text-[56px] font-extrabold tracking-tight text-slate-900 leading-[1.12]">
+                Bulk Bottles &amp; Closures Built for <span class="text-sky-600">Enterprise Scale.</span>
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                Direct wholesale packaging supply for retail chains and beauty brands—including <strong class="font-semibold text-slate-900">Daiso</strong> and <strong class="font-semibold text-slate-900">Olive Young</strong> suppliers—with transparent volume pricing and fast pallet dispatch.
+              </p>
+
+              <!-- Primary Hero CTAs -->
+              <div class="flex flex-wrap items-center gap-4 pt-1">
+                <button onclick="navigateTo('catalog')" class="px-7 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm sm:text-base shadow-sm transition-all flex items-center gap-2">
+                  <span>Browse Bulk Catalog</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </button>
+                <button onclick="navigateTo('contact')" class="px-7 py-3.5 rounded-xl bg-white hover:bg-sky-50 text-sky-700 font-semibold text-sm sm:text-base shadow-xs transition-all">
+                  Request Quote / Contact
+                </button>
+                <button onclick="navigateTo('reorder')" class="px-3 py-3.5 text-slate-600 hover:text-sky-700 font-semibold text-sm transition-colors">
+                  Quick Reorder PO →
+                </button>
+              </div>
+
+              <!-- Clean Uncluttered Metrics Row -->
+              <div class="grid grid-cols-3 gap-8 pt-6 max-w-xl">
+                <div>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">5,000+</div>
+                  <div class="text-xs sm:text-sm text-slate-500 mt-1">Low Wholesale MOQ</div>
+                </div>
+                <div>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-sky-600 tabular-nums">Up to 42%</div>
+                  <div class="text-xs sm:text-sm text-slate-500 mt-1">Volume Savings</div>
+                </div>
+                <div>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">48 Hrs</div>
+                  <div class="text-xs sm:text-sm text-slate-500 mt-1">Sample Kit Dispatch</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Hero Card: Simplified Instant Bulk Price Estimator -->
+            <div class="lg:col-span-5">
+              <div class="bg-white rounded-3xl p-7 sm:p-8 shadow-lg shadow-slate-200/60 space-y-6">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Instant Tier Calculator</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1">Bulk Price Estimator</h3>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-[#F4F9FE] text-sky-700 text-xs font-semibold">FOB / DDP</span>
+                </div>
+
+                <!-- Estimator Form -->
+                <div class="space-y-5">
+                  <div>
+                    <label class="block text-xs font-semibold text-slate-600 mb-2">Packaging Component</label>
+                    <select id="heroCalcProduct" onchange="updateHeroCalculator()" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 text-sm font-medium text-slate-800 focus:outline-none focus:border-sky-500 focus:bg-white">
+                      <!-- Populated by JS -->
+                    </select>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <label class="text-xs font-semibold text-slate-600">Order Volume</label>
+                      <span id="heroCalcQtyLabel" class="text-base font-bold text-sky-700 font-mono tabular-nums">25,000 pcs</span>
+                    </div>
+                    <input id="heroCalcSlider" type="range" min="5000" max="150000" step="5000" value="25000" oninput="updateHeroCalculator()" class="w-full accent-sky-600 cursor-pointer h-2 bg-slate-100 rounded-lg" />
+                    <div class="flex justify-between text-xs text-slate-400 font-mono mt-1.5">
+                      <span>5k</span>
+                      <span>50k</span>
+                      <span>100k</span>
+                      <span>150k+</span>
+                    </div>
+                  </div>
+
+                  <!-- Clean 2-Column Metric Output (No inner vertical line) -->
+                  <div class="bg-[#F4F9FE] rounded-2xl p-5 grid grid-cols-2 gap-6">
+                    <div>
+                      <div class="text-xs text-slate-500">Tier Unit Price</div>
+                      <div id="heroCalcUnitPrice" class="text-2xl sm:text-3xl font-extrabold text-sky-700 tabular-nums mt-1">$0.112</div>
+                      <div id="heroCalcTierBadge" class="text-xs font-semibold text-sky-700 mt-1">Save 23% vs MOQ</div>
+                    </div>
+                    <div>
+                      <div class="text-xs text-slate-500">Estimated Subtotal</div>
+                      <div id="heroCalcTotalPrice" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums mt-1">$2,800.00</div>
+                      <div id="heroCalcPallets" class="text-xs text-slate-500 mt-1">≈ 3 Euro Pallets</div>
+                    </div>
+                  </div>
+
+                  <button onclick="addFromHeroCalculator()" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                    <span>Add Calculated Lot to Bulk Order</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- ENTERPRISE TRUST & CLIENT LOGO BAR -->
+      <div class="bg-white border-b border-slate-100 py-7">
+        <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12">
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 text-center lg:text-left shrink-0">
+              Trusted by Global Retail &amp; K-Beauty Supply Chains
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8">
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50">
+                <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                <span class="font-extrabold tracking-tight text-slate-800 text-sm">DAISO</span>
+                <span class="text-[10px] text-slate-400 font-medium">RETAIL</span>
+              </div>
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50">
+                <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                <span class="font-extrabold tracking-tight text-slate-800 text-sm">OLIVE YOUNG</span>
+                <span class="text-[10px] text-slate-400 font-medium">GLOBAL</span>
+              </div>
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50">
+                <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                <span class="font-bold tracking-wide text-slate-800 text-sm">AMOREPACIFIC</span>
+              </div>
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50">
+                <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                <span class="font-bold tracking-tight text-slate-800 text-sm">COSMAX OEM</span>
+              </div>
+              <div class="flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-50">
+                <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+                <span class="font-bold tracking-tight text-slate-800 text-sm">INNISFREE LABS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEBSITE PURPOSE & B2B WORKFLOW SECTION BAR -->
+      <div class="bg-[#F4F9FE] py-14 sm:py-16">
+        <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12">
+          <div class="max-w-3xl mb-10">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Why Enterprise Buyers Choose KorPack</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5">
+              Streamlined Bulk Procurement for Retail &amp; Cosmetic Packaging
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
+              Whether sourcing 50,000 PET spray bottles for nationwide retail shelves or matching 24/410 lotion pumps for a skincare launch, KorPack gives corporate buyers instant pricing visibility and direct factory ordering.
+            </p>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Step 1 -->
+            <div class="bg-white rounded-2xl p-6 shadow-xs">
+              <div class="w-10 h-10 rounded-xl bg-[#EAF3FC] text-sky-700 font-bold text-sm flex items-center justify-center mb-4">01</div>
+              <h3 class="font-bold text-slate-900 text-base">Select Bottles &amp; Closures</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Filter by resin (PET, HDPE, PP, Airless), capacity, and neck finish (20/410, 24/410, 28/410) for guaranteed compatibility.
+              </p>
+            </div>
+            <!-- Step 2 -->
+            <div class="bg-white rounded-2xl p-6 shadow-xs">
+              <div class="w-10 h-10 rounded-xl bg-[#EAF3FC] text-sky-700 font-bold text-sm flex items-center justify-center mb-4">02</div>
+              <h3 class="font-bold text-slate-900 text-base">Transparent Tiered Pricing</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                View real-time wholesale breaks from 5,000 units up to full container quantities with zero hidden broker markups.
+              </p>
+            </div>
+            <!-- Step 3 -->
+            <div class="bg-white rounded-2xl p-6 shadow-xs">
+              <div class="w-10 h-10 rounded-xl bg-[#EAF3FC] text-sky-700 font-bold text-sm flex items-center justify-center mb-4">03</div>
+              <h3 class="font-bold text-slate-900 text-base">Sample Kit or Bulk PO</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Order physical QA sample packs in 48 hours for line testing, or submit a consolidated Purchase Order directly online.
+              </p>
+            </div>
+            <!-- Step 4 -->
+            <div class="bg-white rounded-2xl p-6 shadow-xs">
+              <div class="w-10 h-10 rounded-xl bg-[#EAF3FC] text-sky-700 font-bold text-sm flex items-center justify-center mb-4">04</div>
+              <h3 class="font-bold text-slate-900 text-base">One-Click Repeat Orders</h3>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                Enterprise accounts like Daiso &amp; Olive Young buyers can duplicate prior seasonal POs in seconds via Order Again.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED & TOP WHOLESALE ITEMS SHOWCASE -->
+      <div class="py-16 sm:py-20 bg-white">
+        <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-600">High-Demand B2B SKUs</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Featured &amp; Top Wholesale Products</h2>
+              <p class="text-sm sm:text-base text-slate-600 mt-1.5">Ready-to-ship stock molds with immediate pallet availability and custom color runs.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="filterHomeShowcase('all')" id="homeTab-all" class="home-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sky-600 text-white transition-all">Top Sellers</button>
+              <button onclick="filterHomeShowcase('Bottles')" id="homeTab-Bottles" class="home-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#F4F9FE] text-sky-700 hover:bg-[#EAF3FC] transition-all">Bottles</button>
+              <button onclick="filterHomeShowcase('Caps & Closures')" id="homeTab-Caps & Closures" class="home-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#F4F9FE] text-sky-700 hover:bg-[#EAF3FC] transition-all">Caps</button>
+              <button onclick="filterHomeShowcase('Pumps & Sprayers')" id="homeTab-Pumps & Sprayers" class="home-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-[#F4F9FE] text-sky-700 hover:bg-[#EAF3FC] transition-all">Pumps</button>
+            </div>
+          </div>
+
+          <!-- Wide, Uncluttered Featured Product Grid -->
+          <div id="homeFeaturedGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- View Full Catalog CTA Banner -->
+          <div class="mt-14 rounded-3xl bg-sky-600 p-8 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center lg:text-left">
+              <h3 class="text-xl sm:text-2xl font-bold">Need Custom Bottle Molds, Pantone Matching, or Silk-Screen Printing?</h3>
+              <p class="text-sky-100 text-sm sm:text-base max-w-3xl">
+                Explore our full wholesale catalog or connect directly with a KorPack packaging engineer for custom tooling and OEM contract pricing.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3.5 shrink-0">
+              <button onclick="navigateTo('catalog')" class="px-6 py-3.5 rounded-xl bg-white text-sky-700 hover:bg-sky-50 font-bold text-sm transition-all">
+                View All Wholesale SKUs
+              </button>
+              <button onclick="navigateTo('contact')" class="px-6 py-3.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-sm transition-all">
+                Contact Sales Team
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: FULL BULK CATALOG PAGE                                        -->
+    <!-- ===================================================================== -->
+    <section id="view-catalog" class="view-section hidden fade-in py-12 bg-slate-50/50 min-h-[80vh]">
+      <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12">
+        
+        <!-- Catalog Header -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/80">
+          <div>
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-1">
+              <span class="cursor-pointer hover:text-sky-600" onclick="navigateTo('home')">Home</span>
+              <span>/</span>
+              <span class="text-sky-700 font-semibold">Wholesale Catalog</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Bulk Packaging Product Catalog</h1>
+            <p class="text-sm text-slate-600 mt-1">All prices reflect factory-direct bulk tiers. Click any SKU for technical drawings and volume discounts.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-[#F4F9FE] px-4 py-2.5 rounded-xl text-xs text-sky-800 font-medium">
+            <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Increase cart quantity to unlock automatic tier price drops</span>
+          </div>
+        </div>
+
+        <!-- Filter & Search Control Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 sm:p-6 my-8 shadow-xs space-y-4">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <!-- Search -->
+            <div class="lg:col-span-2 relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input id="catalogSearchInput" type="text" oninput="renderCatalog()" placeholder="Search by product name, SKU (e.g. KP-BT101), or use..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+            </div>
+
+            <!-- Category Filter -->
+            <div>
+              <select id="catalogCategoryFilter" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm font-medium text-slate-700">
+                <option value="all">All Categories</option>
+                <option value="Bottles">Bottles (PET / HDPE / Airless)</option>
+                <option value="Caps & Closures">Caps &amp; Closures</option>
+                <option value="Pumps & Sprayers">Pumps &amp; Fine-Mist Sprayers</option>
+                <option value="Cosmetic Jars">Cosmetic Jars &amp; Tubs</option>
+              </select>
+            </div>
+
+            <!-- Neck Size Filter -->
+            <div>
+              <select id="catalogNeckFilter" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm font-medium text-slate-700">
+                <option value="all">All Neck Finishes</option>
+                <option value="20/410">20/410 Neck</option>
+                <option value="24/410">24/410 Neck</option>
+                <option value="28/410">28/410 Neck</option>
+                <option value="Wide-Mouth">Wide-Mouth / Snap</option>
+              </select>
+            </div>
+
+            <!-- Sort By -->
+            <div>
+              <select id="catalogSortFilter" onchange="renderCatalog()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm font-medium text-slate-700">
+                <option value="featured">Sort: Featured B2B</option>
+                <option value="price-asc">Unit Price: Low to High</option>
+                <option value="price-desc">Unit Price: High to Low</option>
+                <option value="moq-asc">Lowest MOQ First</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Filter Summary & Reset -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100 text-xs">
+            <span id="catalogResultCount" class="text-slate-500 font-medium">Showing 9 wholesale products</span>
+            <button onclick="resetCatalogFilters()" class="text-sky-600 hover:text-sky-800 font-semibold">Reset All Filters</button>
+          </div>
+        </div>
+
+        <!-- Catalog Product Cards Grid -->
+        <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: ORDER AGAIN / ENTERPRISE REORDER PORTAL                       -->
+    <!-- ===================================================================== -->
+    <section id="view-reorder" class="view-section hidden fade-in py-12 bg-slate-50/50 min-h-[80vh]">
+      <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12">
+        
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/80">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Repeat Procurement Portal</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Order Again &amp; Past Purchase Orders</h1>
+            <p class="text-sm text-slate-600 mt-1">Quickly replenish recurring wholesale bottle and cap SKUs from your company's previous PO history.</p>
+          </div>
+          <div id="reorderAccountBanner" class="bg-[#F4F9FE] rounded-2xl px-5 py-3.5 flex items-center gap-3.5">
+            <div class="w-10 h-10 rounded-xl bg-sky-600 text-white font-bold flex items-center justify-center text-sm">OY</div>
+            <div>
+              <div class="text-xs text-slate-500">Corporate PO Ledger:</div>
+              <div id="reorderCompanyDisplay" class="text-sm font-bold text-slate-900">Olive Young Global Sourcing (Demo)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Past Orders List -->
+        <div id="pastOrdersContainer" class="space-y-6 mt-8">
+          <!-- Populated by JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: CONTACT US & CUSTOM BULK QUOTE PAGE                           -->
+    <!-- ===================================================================== -->
+    <section id="view-contact" class="view-section hidden fade-in py-12 sm:py-16 bg-white min-h-[80vh]">
+      <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12">
+        
+        <div class="max-w-3xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-600">Enterprise Account Desk</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Contact KorPack Bulk Sales &amp; Engineering</h1>
+          <p class="text-base text-slate-600 mt-2">
+            Need container-load pricing (100,000+ units), custom Pantone resin coloring, silk-screen logo printing, or physical sample kits? Our B2B specialists respond within 4 business hours.
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left: Contact & Quote Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/80 p-7 sm:p-9 shadow-xs">
+            <h2 class="text-xl font-bold text-slate-900 mb-1">Submit a Bulk Inquiry or Sample Request</h2>
+            <p class="text-xs text-slate-500 mb-6">Fields marked with * are required for corporate quote generation.</p>
+
+            <form id="contactQuoteForm" onsubmit="handleContactSubmit(event)" class="space-y-5">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Company / Retail Chain Name *</label>
+                  <input type="text" required placeholder="e.g., Daiso Korea / Olive Young / Studio Lab" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Contact Person &amp; Title *</label>
+                  <input type="text" required placeholder="e.g., Ji-Hoon Park, Senior Buyer" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Corporate Email *</label>
+                  <input type="email" required placeholder="buyer@company.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Phone / WhatsApp / KakaoTalk</label>
+                  <input type="text" placeholder="+82 2-555-0194 or +1 (310) 555-0188" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Estimated Order Volume *</label>
+                  <select class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm font-medium text-slate-700">
+                    <option>5,000 – 20,000 units (Pilot / Regional Run)</option>
+                    <option selected>20,000 – 100,000 units (Standard Wholesale)</option>
+                    <option>100,000 – 500,000 units (National Retail Chain)</option>
+                    <option>500,000+ units (Annual OEM Contract)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Inquiry Type</label>
+                  <select class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm font-medium text-slate-700">
+                    <option>Bulk Volume Price Quote</option>
+                    <option>Request Physical Sample Kit (48h Dispatch)</option>
+                    <option>Custom Mold / Pantone Color Matching</option>
+                    <option>Net-30 / Net-60 Corporate Credit Terms</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Required SKUs, Neck Sizes, or Project Specifications *</label>
+                <textarea rows="4" required placeholder="List item codes (e.g., KP-BT101 250ml PET Bottle + KP-PM301 24/410 Lotion Pump), target delivery port (Busan FOB or Los Angeles DDP), and any custom logo requirements..." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition-all">
+                Send Enterprise Quote Request
+              </button>
+            </form>
+
+            <!-- Confirmation Message Box (Hidden until submitted) -->
+            <div id="contactSuccessBox" class="hidden mt-6 p-6 rounded-2xl bg-[#F4F9FE] text-sky-900 space-y-2">
+              <div class="flex items-center gap-2 font-bold text-sky-800">
+                <svg class="w-5 h-5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Inquiry Logged — Ticket #KP-88421</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600">
+                Thank you! A dedicated KorPack Key Account Manager has received your specifications and will send formal tiered pricing &amp; CAD spec sheets to your corporate email shortly.
+              </p>
+              <button onclick="resetContactForm()" class="text-xs font-semibold text-sky-700 underline">Submit another inquiry</button>
+            </div>
+          </div>
+
+          <!-- Right: Direct Offices, Account Manager & Sample Kit Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-[#F4F9FE] rounded-3xl p-7 space-y-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold">KP</div>
+                <div>
+                  <h3 class="font-bold text-slate-900">Dedicated Enterprise Desk</h3>
+                  <p class="text-xs text-sky-700 font-medium">Direct Key Account Support</p>
+                </div>
+              </div>
+              <div class="space-y-3 text-sm text-slate-700 pt-3 border-t border-slate-200/70">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-500">Direct Sales Line:</span>
+                  <span class="font-mono font-semibold text-slate-900">+1 (800) 555-0192</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-500">Seoul Export Desk:</span>
+                  <span class="font-mono font-semibold text-slate-900">+82 2-6004-8820</span>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-500">Wholesale Email:</span>
+                  <span class="font-mono font-semibold text-sky-700">bulk@korpack.com</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Global Hubs -->
+            <div class="bg-white rounded-3xl border border-slate-200/80 p-7 space-y-4">
+              <h3 class="font-bold text-slate-900 text-base">Manufacturing &amp; Distribution Hubs</h3>
+              <div class="space-y-3 text-xs sm:text-sm">
+                <div class="p-4 rounded-2xl bg-slate-50">
+                  <div class="font-bold text-slate-900">Incheon &amp; Busan Manufacturing Hub</div>
+                  <p class="text-slate-600 mt-1">42 Namdong-daero, Incheon, South Korea • 18 Injection &amp; Blow-Molding Lines</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50">
+                  <div class="font-bold text-slate-900">North America West Coast Logistics</div>
+                  <p class="text-slate-600 mt-1">14800 S Figueroa St, Gardena, CA 90248 • Same-Week Pallet Dispatch</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sample Kit Box -->
+            <div class="bg-sky-600 rounded-3xl p-7 text-white space-y-3.5">
+              <span class="px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold uppercase">For Qualified Buyers</span>
+              <h3 class="text-lg font-bold">Complimentary R&amp;D Sample Kit</h3>
+              <p class="text-xs sm:text-sm text-sky-100 leading-relaxed">
+                Test bottle clarity, pump dosage output (0.2cc / 1.0cc / 2.0cc), and cap torque fit before committing to a bulk PO.
+              </p>
+              <button onclick="addSampleKitToCart()" class="w-full py-3 rounded-xl bg-white text-sky-700 hover:bg-sky-50 font-bold text-xs sm:text-sm transition-all">
+                + Add QA Sample Kit ($0.00 Verified B2B) to Order
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: SIGN IN & CORPORATE REGISTRATION PAGE                         -->
+    <!-- ===================================================================== -->
+    <section id="view-auth" class="view-section hidden fade-in py-14 sm:py-20 bg-[#F4F9FE] min-h-[80vh]">
+      <div class="max-w-lg mx-auto px-6">
+        
+        <div class="bg-white rounded-3xl shadow-lg shadow-slate-200/60 overflow-hidden">
+          <!-- Top Auth Tabs -->
+          <div class="grid grid-cols-2 border-b border-slate-100 bg-slate-50/70">
+            <button id="authTabSignIn" onclick="switchAuthTab('signin')" class="py-4 text-sm font-bold text-sky-700 bg-white border-b-2 border-sky-600 transition-all">
+              Corporate Sign In
+            </button>
+            <button id="authTabRegister" onclick="switchAuthTab('register')" class="py-4 text-sm font-semibold text-slate-500 hover:text-slate-800 transition-all">
+              Create B2B Account
+            </button>
+          </div>
+
+          <div class="p-7 sm:p-9">
+            <!-- Instant Demo Login Banner -->
+            <div class="mb-6 p-4 rounded-2xl bg-[#F4F9FE] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-bold text-sky-800">Testing the Buyer Portal?</div>
+                <div class="text-[11px] text-slate-600">Sign in instantly as an Olive Young Sourcing Buyer.</div>
+              </div>
+              <button type="button" onclick="demoLogin()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shrink-0 transition-all">
+                1-Click Demo Login
+              </button>
+            </div>
+
+            <!-- SIGN IN FORM -->
+            <form id="signInForm" onsubmit="handleSignIn(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Corporate Email Address</label>
+                <input id="loginEmail" type="email" required value="sourcing@oliveyoung-global.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1.5">
+                  <label class="text-xs font-semibold text-slate-700">Password</label>
+                  <span class="text-xs text-sky-600 hover:underline cursor-pointer" onclick="showToast('Password reset link sent to corporate email.')">Forgot password?</span>
+                </div>
+                <input id="loginPassword" type="password" required value="••••••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition-all">
+                Sign In to Wholesale Portal
+              </button>
+            </form>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm" onsubmit="handleRegister(event)" class="hidden space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Company / Organization Name *</label>
+                <input id="regCompany" type="text" required placeholder="e.g., Daiso Merchandising Corp." class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+              </div>
+              <div class="grid sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Buyer Full Name *</label>
+                  <input id="regName" type="text" required placeholder="Min-Seo Kim" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Business Tax / Reg ID *</label>
+                  <input id="regTaxId" type="text" required placeholder="120-81-49201" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Work Email *</label>
+                <input id="regEmail" type="email" required placeholder="procurement@company.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Primary Packaging Category</label>
+                <select class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm text-slate-700">
+                  <option>Cosmetics &amp; Skincare Packaging</option>
+                  <option>Household &amp; Retail Goods (Variety Store)</option>
+                  <option>Beverage &amp; Food Grade Bottles</option>
+                  <option>OEM / Contract Filling Manufacturer</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Create Password *</label>
+                <input type="password" required placeholder="Minimum 8 characters" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-sky-500 focus:outline-none text-sm" />
+              </div>
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition-all">
+                Register Corporate Account
+              </button>
+            </form>
+
+            <!-- Logged-In Account Panel (Visible when authenticated) -->
+            <div id="loggedInAccountBox" class="hidden mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+              <div>
+                <div class="text-xs text-slate-500">Currently Signed In As:</div>
+                <div id="authCurrentCompany" class="text-sm font-bold text-slate-900">Olive Young Global</div>
+              </div>
+              <button onclick="logoutUser()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-semibold">
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PRODUCT TECHNICAL SPECIFICATION & TIER MODAL                          -->
+  <!-- ===================================================================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl my-8 fade-in">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-7 py-5 bg-[#F4F9FE]">
+        <div class="flex items-center gap-3">
+          <span id="modalSkuBadge" class="px-3 py-1 rounded-lg bg-sky-600 text-white font-mono text-xs font-bold">KP-BT101</span>
+          <span id="modalCategoryBadge" class="text-xs font-semibold text-sky-800">Bottles</span>
+        </div>
+        <button onclick="closeProductModal()" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Content -->
+      <div id="productModalBody" class="p-7 sm:p-8 space-y-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER BULK ORDER / PURCHASE ORDER CART DRAWER                    -->
+  <!-- ===================================================================== -->
+  <div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 bg-[#F4F9FE] flex items-center justify-between">
+      <div>
+        <div class="flex items-center gap-2">
+          <h2 class="text-lg font-extrabold text-slate-900">Bulk Purchase Order</h2>
+          <span class="px-2.5 py-0.5 rounded-full bg-sky-600 text-white text-[10px] font-bold uppercase">Draft PO</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-0.5">Volume discounts auto-apply by SKU quantity</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="p-2 rounded-xl text-slate-500 hover:bg-white hover:text-slate-900">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items List -->
+    <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-6 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Drawer Summary & Checkout Footer -->
+    <div class="border-t border-slate-100 bg-slate-50 p-6 space-y-4">
+      <!-- Incoterms / Freight Option -->
+      <div class="flex items-center justify-between text-xs">
+        <span class="font-semibold text-slate-700">Freight Terms:</span>
+        <select id="cartFreightTerm" onchange="renderCart()" class="px-3 py-1.5 rounded-xl border border-slate-200 bg-white font-medium text-slate-700">
+          <option value="FOB Busan">FOB Busan Port ($0 Est. Freight)</option>
+          <option value="DDP Los Angeles">DDP LA Warehouse (+$420 Pallet Freight)</option>
+        </select>
+      </div>
+
+      <div class="space-y-1.5 text-sm border-t border-slate-200/70 pt-3">
+        <div class="flex justify-between text-slate-600">
+          <span>Total Units / Est. Pallets:</span>
+          <span id="cartTotalUnits" class="font-mono font-semibold text-slate-900 tabular-nums">0 pcs (0 pallets)</span>
+        </div>
+        <div class="flex justify-between text-sky-700 text-xs font-semibold">
+          <span>Bulk Tier Savings Applied:</span>
+          <span id="cartTotalSavings" class="tabular-nums">-$0.00</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-slate-900 pt-1">
+          <span>Estimated PO Total:</span>
+          <span id="cartGrandTotal" class="text-sky-700 tabular-nums">$0.00</span>
+        </div>
+      </div>
+
+      <button onclick="submitPurchaseOrder()" class="w-full py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+        <span>Submit Bulk Purchase Order</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl fade-in">
+    <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+    <span id="toastMessage">Added to bulk order</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- ENTERPRISE FOOTER                                                     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-slate-900 text-slate-300 mt-auto">
+    <div class="w-full max-w-[1600px] mx-auto px-6 lg:px-12 py-14">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-slate-800">
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-extrabold text-white">Kor<span class="text-sky-400">Pack</span></span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-900 text-sky-300">WHOLESALE</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Direct B2B wholesale packaging platform supplying PET/HDPE bottles, lotion pumps, fine-mist sprayers, and closures to global retail chains and beauty brands.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Packaging Categories</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="navigateTo('catalog'); document.getElementById('catalogCategoryFilter').value='Bottles'; renderCatalog();" class="hover:text-sky-400">PET &amp; HDPE Wholesale Bottles</button></li>
+            <li><button onclick="navigateTo('catalog'); document.getElementById('catalogCategoryFilter').value='Caps & Closures'; renderCatalog();" class="hover:text-sky-400">Flip-Top &amp; Disc Caps (24/410, 28/410)</button></li>
+            <li><button onclick="navigateTo('catalog'); document.getElementById('catalogCategoryFilter').value='Pumps & Sprayers'; renderCatalog();" class="hover:text-sky-400">Cosmetic Lotion Pumps &amp; Sprayers</button></li>
+            <li><button onclick="navigateTo('catalog'); document.getElementById('catalogCategoryFilter').value='Cosmetic Jars'; renderCatalog();" class="hover:text-sky-400">Double-Wall Cream Jars</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Buyer Portal</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><button onclick="navigateTo('reorder')" class="hover:text-sky-400">Order Again (Past POs)</button></li>
+            <li><button onclick="navigateTo('auth')" class="hover:text-sky-400">Corporate Sign In / Net-30 Terms</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-sky-400">Request 48-Hr Sample Kit</button></li>
+            <li><button onclick="navigateTo('contact')" class="hover:text-sky-400">Custom Mold &amp; Silk-Screen Inquiry</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Quality &amp; Compliance</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            ISO 9001:2015 Certified Manufacturing • FDA 21 CFR Food &amp; Cosmetic Contact Compliant • 100% Recyclable PCR Resin Options Available.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <span>© 2026 KorPack Global Packaging Corp. All rights reserved.</span>
+        <span>Built for Enterprise Bulk Sourcing</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. WHOLESALE PRODUCT DATABASE
+    const PRODUCTS = [
+      {
+        id: 'KP-BT101',
+        name: '250ml Boston Round Clear PET Bottle',
+        category: 'Bottles',
+        material: 'Virgin PET (PCR Available)',
+        neck: '24/410',
+        capacity: '250 ml (8.4 oz)',
+        moq: 5000,
+        caseQty: 400,
+        palletCases: 24,
+        leadTime: '5–7 Business Days',
+        featured: true,
+        badge: 'Top Retail Seller',
+        description: 'Crystal-clear, impact-resistant PET bottle ideal for shampoos, body washes, hand sanitizers, and Daiso/Olive Young personal care lines.',
+        tiers: [
+          { min: 5000, max: 9999, price: 0.145 },
+          { min: 10000, max: 24999, price: 0.128 },
+          { min: 25000, max: 49999, price: 0.112 },
+          { min: 50000, max: 9999999, price: 0.094 }
+        ],
+        svgType: 'boston-bottle'
+      },
+      {
+        id: 'KP-PM301',
+        name: '24/410 Ribbed Lotion Dispenser Pump (2.0cc)',
+        category: 'Pumps & Sprayers',
+        material: 'PP + 304 Stainless Spring',
+        neck: '24/410',
+        capacity: '2.0 cc / stroke',
+        moq: 5000,
+        caseQty: 1000,
+        palletCases: 30,
+        leadTime: '3–5 Business Days',
+        featured: true,
+        badge: 'Pairs w/ KP-BT101',
+        description: 'Lock-down saddle head lotion pump engineered for high-viscosity creams, cleansers, and soaps. Leak-tested for e-commerce and retail transit.',
+        tiers: [
+          { min: 5000, max: 9999, price: 0.110 },
+          { min: 10000, max: 24999, price: 0.095 },
+          { min: 25000, max: 49999, price: 0.082 },
+          { min: 50000, max: 9999999, price: 0.068 }
+        ],
+        svgType: 'lotion-pump'
+      },
+      {
+        id: 'KP-CP204',
+        name: '28/410 Smooth Flip-Top Dispensing Cap',
+        category: 'Caps & Closures',
+        material: 'High-Gloss Polypropylene (PP)',
+        neck: '28/410',
+        capacity: '3.0 mm Orifice',
+        moq: 10000,
+        caseQty: 2500,
+        palletCases: 32,
+        leadTime: '3–5 Business Days',
+        featured: true,
+        badge: 'High Volume Essential',
+        description: 'Snap-hinge flip-top closure with crab-claw inner seal ring to eliminate liner costs while preventing leaks in bulk retail distribution.',
+        tiers: [
+          { min: 10000, max: 24999, price: 0.042 },
+          { min: 25000, max: 49999, price: 0.036 },
+          { min: 50000, max: 99999, price: 0.031 },
+          { min: 100000, max: 9999999, price: 0.025 }
+        ],
+        svgType: 'flip-cap'
+      },
+      {
+        id: 'KP-BT108',
+        name: '50ml Airless Cosmetic Treatment Bottle',
+        category: 'Bottles',
+        material: 'AS Outer / PP Piston',
+        neck: 'Wide-Mouth',
+        capacity: '50 ml (1.7 oz)',
+        moq: 5000,
+        caseQty: 300,
+        palletCases: 28,
+        leadTime: '7–10 Business Days',
+        featured: true,
+        badge: 'K-Beauty Favorite',
+        description: 'Vacuum-piston airless dispenser protecting vitamin C serums, foundations, and active botanical formulas from oxidation with 98% evacuation rate.',
+        tiers: [
+          { min: 5000, max: 9999, price: 0.420 },
+          { min: 10000, max: 24999, price: 0.375 },
+          { min: 25000, max: 49999, price: 0.330 },
+          { min: 50000, max: 9999999, price: 0.285 }
+        ],
+        svgType: 'airless-bottle'
+      },
+      {
+        id: 'KP-PM312',
+        name: '20/410 Fine-Mist Cosmetic Sprayer + Overcap',
+        category: 'Pumps & Sprayers',
+        material: 'PP + Clear Hood',
+        neck: '20/410',
+        capacity: '0.14 cc ultra-fine mist',
+        moq: 10000,
+        caseQty: 1500,
+        palletCases: 30,
+        leadTime: '4–6 Business Days',
+        featured: true,
+        badge: 'Toner & Mist Standard',
+        description: 'Produces an ultra-even 35° micro-mist plume ideal for facial toners, setting sprays, and travel-size retail mist bottles.',
+        tiers: [
+          { min: 10000, max: 24999, price: 0.088 },
+          { min: 25000, max: 49999, price: 0.076 },
+          { min: 50000, max: 99999, price: 0.065 },
+          { min: 100000, max: 9999999, price: 0.055 }
+        ],
+        svgType: 'mist-sprayer'
+      },
+      {
+        id: 'KP-JR402',
+        name: '100g Double-Wall Frost Cream Jar + Shive',
+        category: 'Cosmetic Jars',
+        material: 'PP Inner + PMMA Outer',
+        neck: 'Wide-Mouth',
+        capacity: '100 g / 100 ml',
+        moq: 5000,
+        caseQty: 250,
+        palletCases: 24,
+        leadTime: '6–8 Business Days',
+        featured: true,
+        badge: 'Heavy-Wall Luxury',
+        description: 'Thick-wall matte frosted jar with inner protective pull-tab disc for moisturizers, hair masks, and cleansing balms.',
+        tiers: [
+          { min: 5000, max: 9999, price: 0.310 },
+          { min: 10000, max: 24999, price: 0.275 },
+          { min: 25000, max: 49999, price: 0.240 },
+          { min: 50000, max: 9999999, price: 0.205 }
+        ],
+        svgType: 'cosmetic-jar'
+      },
+      {
+        id: 'KP-BT115',
+        name: '500ml HDPE Matte White Cleanser Bottle',
+        category: 'Bottles',
+        material: 'High-Density Polyethylene (HDPE)',
+        neck: '28/410',
+        capacity: '500 ml (16.9 oz)',
+        moq: 5000,
+        caseQty: 240,
+        palletCases: 20,
+        leadTime: '5–7 Business Days',
+        featured: false,
+        badge: 'Chemical Resistant',
+        description: 'Soft-touch matte HDPE cylinder engineered for household detergents, bulk refilling stations, and body lotions.',
+        tiers: [
+          { min: 5000, max: 9999, price: 0.195 },
+          { min: 10000, max: 24999, price: 0.172 },
+          { min: 25000, max: 49999, price: 0.150 },
+          { min: 50000, max: 9999999, price: 0.130 }
+        ],
+        svgType: 'hdpe-bottle'
+      },
+      {
+        id: 'KP-CP219',
+        name: '20/410 Glass Pipette Dropper Closure Assembly',
+        category: 'Caps & Closures',
+        material: 'Silicone Bulb + Borosilicate Pipette',
+        neck: '20/410',
+        capacity: '72 mm calibrated glass',
+        moq: 10000,
+        caseQty: 1200,
+        palletCases: 28,
+        leadTime: '5–8 Business Days',
+        featured: false,
+        badge: 'Serum Precision',
+        description: 'Tamper-evident ribbed collar dropper with chemical-resistant nitrile/silicone teat for essential oils and ampoules.',
+        tiers: [
+          { min: 10000, max: 24999, price: 0.135 },
+          { min: 25000, max: 49999, price: 0.118 },
+          { min: 50000, max: 99999, price: 0.102 },
+          { min: 100000, max: 9999999, price: 0.089 }
+        ],
+        svgType: 'dropper-cap'
+      },
+      {
+        id: 'KP-CP225',
+        name: '24/410 Press-Top Disc Cap (White / Natural)',
+        category: 'Caps & Closures',
+        material: 'Polypropylene (PP)',
+        neck: '24/410',
+        capacity: 'One-Hand Press',
+        moq: 10000,
+        caseQty: 3000,
+        palletCases: 32,
+        leadTime: '3–4 Business Days',
+        featured: false,
+        badge: 'Value Bulk Closure',
+        description: 'Clean cylindrical disc-top closure for travel-size hotel amenities, conditioners, and variety retail packs.',
+        tiers: [
+          { min: 10000, max: 24999, price: 0.038 },
+          { min: 25000, max: 49999, price: 0.032 },
+          { min: 50000, max: 99999, price: 0.027 },
+          { min: 100000, max: 9999999, price: 0.022 }
+        ],
+        svgType: 'flip-cap'
+      }
+    ];
+
+    // 2. APPLICATION STATE
+    let state = {
+      currentView: 'home',
+      user: {
+        loggedIn: true,
+        name: 'Ji-Hoon Park',
+        company: 'Olive Young Global Sourcing',
+        email: 'sourcing@oliveyoung-global.com',
+        tierBadge: 'Enterprise Tier'
+      },
+      cart: [
+        { sku: 'KP-BT101', qty: 15000 },
+        { sku: 'KP-PM301', qty: 15000 }
+      ],
+      pastOrders: [
+        {
+          poNumber: 'PO-2026-8814',
+          date: 'Nov 18, 2026',
+          status: 'Delivered',
+          destination: 'Incheon Logistics Center #4',
+          items: [
+            { sku: 'KP-BT101', qty: 25000 },
+            { sku: 'KP-PM301', qty: 25000 }
+          ]
+        },
+        {
+          poNumber: 'PO-2026-8402',
+          date: 'Oct 04, 2026',
+          status: 'Delivered',
+          destination: 'Daiso Regional Hub - Busan',
+          items: [
+            { sku: 'KP-CP204', qty: 50000 },
+            { sku: 'KP-BT115', qty: 20000 }
+          ]
+        },
+        {
+          poNumber: 'PO-2026-7950',
+          date: 'Aug 22, 2026',
+          status: 'Completed',
+          destination: 'Los Angeles DDP Warehouse',
+          items: [
+            { sku: 'KP-BT108', qty: 10000 },
+            { sku: 'KP-JR402', qty: 10000 },
+            { sku: 'KP-PM312', qty: 15000 }
+          ]
+        }
+      ]
+    };
+
+    // 3. TECHNICAL SVG PACKAGING ILLUSTRATIONS
+    function getPackagingSvg(type) {
+      const commonAttrs = 'class="w-24 h-24 mx-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none"';
+      switch (type) {
+        case 'boston-bottle':
+          return `<svg ${commonAttrs}>
+            <rect x="41" y="10" width="18" height="8" rx="2" fill="#0284C7"/>
+            <rect x="43" y="18" width="14" height="6" fill="#BAE6FD"/>
+            <path d="M32 36C32 28 43 24 43 24H57C57 24 68 28 68 36V84C68 87.3 65.3 90 62 90H38C34.7 90 32 87.3 32 84V36Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
+            <rect x="37" y="44" width="26" height="32" rx="3" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="1.5"/>
+            <line x1="42" y1="53" x2="58" y2="53" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+            <line x1="42" y1="60" x2="54" y2="60" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round"/>
+            <text x="50" y="70" text-anchor="middle" fill="#0369A1" font-size="6" font-family="monospace" font-weight="bold">250ML PET</text>
+          </svg>`;
+        case 'lotion-pump':
+          return `<svg ${commonAttrs}>
+            <path d="M35 16H62C65 16 67 18 67 20V22H45V26H35V16Z" fill="#0284C7"/>
+            <rect x="46" y="22" width="8" height="12" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+            <rect x="36" y="34" width="28" height="14" rx="2.5" fill="#F0F9FF" stroke="#0284C7" stroke-width="2.2"/>
+            <line x1="41" y1="34" x2="41" y2="48" stroke="#7DD3FC" stroke-width="1.5"/>
+            <line x1="47" y1="34" x2="47" y2="48" stroke="#7DD3FC" stroke-width="1.5"/>
+            <line x1="53" y1="34" x2="53" y2="48" stroke="#7DD3FC" stroke-width="1.5"/>
+            <line x1="59" y1="34" x2="59" y2="48" stroke="#7DD3FC" stroke-width="1.5"/>
+            <path d="M48 48V86L52 90" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`;
+        case 'flip-cap':
+          return `<svg ${commonAttrs}>
+            <path d="M32 30C32 24 36 20 42 20H58C64 20 68 24 68 30V36H32V30Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="2"/>
+            <rect x="30" y="36" width="40" height="34" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.4"/>
+            <rect x="44" y="32" width="12" height="6" rx="1.5" fill="#0284C7"/>
+            <line x1="34" y1="54" x2="66" y2="54" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="50" y="64" text-anchor="middle" fill="#0369A1" font-size="6.5" font-family="monospace" font-weight="bold">28/410 PP</text>
+          </svg>`;
+        case 'airless-bottle':
+          return `<svg ${commonAttrs}>
+            <rect x="38" y="12" width="24" height="16" rx="3" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+            <rect x="35" y="28" width="30" height="58" rx="4" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.2"/>
+            <rect x="39" y="34" width="22" height="36" rx="2" fill="#F0F9FF"/>
+            <line x1="35" y1="74" x2="65" y2="74" stroke="#0284C7" stroke-width="2"/>
+            <text x="50" y="55" text-anchor="middle" fill="#0284C7" font-size="6" font-family="monospace" font-weight="bold">AIRLESS</text>
+          </svg>`;
+        case 'mist-sprayer':
+          return `<svg ${commonAttrs}>
+            <rect x="40" y="12" width="20" height="22" rx="3" fill="#F0F9FF" stroke="#7DD3FC" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <rect x="44" y="18" width="12" height="14" rx="2" fill="#0284C7"/>
+            <circle cx="53" cy="23" r="1.5" fill="#FFFFFF"/>
+            <rect x="38" y="34" width="24" height="13" rx="2" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
+            <line x1="50" y1="47" x2="50" y2="88" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+          </svg>`;
+        case 'cosmetic-jar':
+          return `<svg ${commonAttrs}>
+            <rect x="24" y="28" width="52" height="14" rx="4" fill="#0284C7"/>
+            <rect x="22" y="42" width="56" height="40" rx="8" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.2"/>
+            <rect x="28" y="48" width="44" height="26" rx="4" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="1.5"/>
+            <text x="50" y="63" text-anchor="middle" fill="#0369A1" font-size="6.5" font-family="monospace" font-weight="bold">100G JAR</text>
+          </svg>`;
+        case 'hdpe-bottle':
+          return `<svg ${commonAttrs}>
+            <rect x="40" y="10" width="20" height="9" rx="2" fill="#0369A1"/>
+            <path d="M30 30C30 23 40 19 40 19H60C60 19 70 23 70 30V85C70 87.8 67.8 90 65 90H35C32.2 90 30 87.8 30 85V30Z" fill="#F8FAFC" stroke="#0284C7" stroke-width="2.2"/>
+            <rect x="36" y="42" width="28" height="34" rx="3" fill="#E0F2FE"/>
+            <text x="50" y="61" text-anchor="middle" fill="#0369A1" font-size="6.5" font-family="monospace" font-weight="bold">500ML HDPE</text>
+          </svg>`;
+        case 'dropper-cap':
+        default:
+          return `<svg ${commonAttrs}>
+            <path d="M44 12C44 9 56 9 56 12L58 28H42L44 12Z" fill="#0284C7"/>
+            <rect x="37" y="28" width="26" height="14" rx="2" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <path d="M47 42H53L51.5 82L50 88L48.5 82L47 42Z" fill="#F0F9FF" stroke="#0284C7" stroke-width="1.8"/>
+          </svg>`;
+      }
+    }
+
+    // 4. TIER PRICING ENGINE
+    function getUnitPriceForQty(product, qty) {
+      if (product.id === 'KP-SAMPLE-KIT') return 0;
+      for (const tier of product.tiers) {
+        if (qty >= tier.min && qty <= tier.max) {
+          return tier.price;
+        }
+      }
+      return product.tiers[0].price;
+    }
+
+    function getBasePrice(product) {
+      if (product.id === 'KP-SAMPLE-KIT') return 0;
+      return product.tiers[0].price;
+    }
+
+    function formatCurrency(num) {
+      return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatUnitPrice(num) {
+      return '$' + num.toFixed(3);
+    }
+
+    // 5. NAVIGATION & VIEW ROUTER
+    function navigateTo(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop Nav styling
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === viewName) {
+          btn.classList.add('text-sky-700', 'bg-[#F4F9FE]', 'font-semibold');
+          btn.classList.remove('text-slate-600', 'font-medium');
+        } else {
+          btn.classList.remove('text-sky-700', 'bg-[#F4F9FE]', 'font-semibold');
+          btn.classList.add('text-slate-600', 'font-medium');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (viewName === 'catalog') renderCatalog();
+      if (viewName === 'reorder') renderPastOrders();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // 6. HERO BULK PRICE ESTIMATOR
+    function initHeroCalculator() {
+      const select = document.getElementById('heroCalcProduct');
+      select.innerHTML = PRODUCTS.map(p => `<option value="${p.id}">${p.id} — ${p.name} (${p.neck})</option>`).join('');
+      updateHeroCalculator();
+    }
+
+    function updateHeroCalculator() {
+      const sku = document.getElementById('heroCalcProduct').value;
+      const qty = parseInt(document.getElementById('heroCalcSlider').value, 10);
+      const product = PRODUCTS.find(p => p.id === sku) || PRODUCTS[0];
+
+      const effectiveQty = Math.max(qty, product.moq);
+      const unitPrice = getUnitPriceForQty(product, effectiveQty);
+      const basePrice = getBasePrice(product);
+      const discountPct = Math.round((1 - unitPrice / basePrice) * 100);
+      const total = unitPrice * effectiveQty;
+      const cartons = Math.ceil(effectiveQty / product.caseQty);
+      const pallets = Math.max(1, Math.ceil(cartons / product.palletCases));
+
+      document.getElementById('heroCalcQtyLabel').textContent = `${effectiveQty.toLocaleString()} pcs`;
+      document.getElementById('heroCalcUnitPrice').textContent = formatUnitPrice(unitPrice);
+      document.getElementById('heroCalcTierBadge').textContent = discountPct > 0
+        ? `Save ${discountPct}% vs MOQ`
+        : `Standard MOQ Tier`;
+      document.getElementById('heroCalcTotalPrice').textContent = formatCurrency(total);
+      document.getElementById('heroCalcPallets').textContent = `≈ ${pallets} Euro Pallet${pallets > 1 ? 's' : ''}`;
+    }
+
+    function addFromHeroCalculator() {
+      const sku = document.getElementById('heroCalcProduct').value;
+      const qty = parseInt(document.getElementById('heroCalcSlider').value, 10);
+      const product = PRODUCTS.find(p => p.id === sku);
+      addToCart(sku, Math.max(qty, product.moq));
+    }
+
+    // 7. CLEAN & READABLE PRODUCT CARD GENERATOR (NO CLUTTER / NO BLUE LINES)
+    function createProductCardHTML(product) {
+      const basePrice = getBasePrice(product);
+      const bestPrice = product.tiers[product.tiers.length - 1].price;
+
+      return `
+        <div class="group bg-white rounded-3xl border border-slate-200/80 hover:border-slate-300 shadow-xs hover:shadow-md transition-all flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- Clean Product Illustration Header -->
+            <div onclick="openProductModal('${product.id}')" class="cursor-pointer bg-[#F4F9FE] p-7">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-mono text-xs font-bold text-sky-700 bg-white px-2.5 py-1 rounded-lg shadow-2xs">${product.id}</span>
+                <span class="text-xs font-medium text-slate-500">${product.category}</span>
+              </div>
+              <div class="py-3">
+                ${getPackagingSvg(product.svgType)}
+              </div>
+            </div>
+
+            <!-- Card Body: Clear Hierarchy & Scannable Specs -->
+            <div class="p-6 sm:p-7 space-y-5">
+              <div>
+                <h3 onclick="openProductModal('${product.id}')" class="cursor-pointer font-bold text-slate-900 text-lg group-hover:text-sky-700 transition-colors leading-snug">
+                  ${product.name}
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+                  ${product.neck} Neck • ${product.capacity} • Case: ${product.caseQty.toLocaleString()} pcs
+                </p>
+              </div>
+
+              <!-- Clean 2-Column Pricing Block -->
+              <div class="bg-[#F4F9FE] rounded-2xl p-4 grid grid-cols-2 gap-4">
+                <div>
+                  <div class="text-xs text-slate-500">MOQ (${product.moq.toLocaleString()} pcs)</div>
+                  <div class="text-lg font-extrabold text-slate-900 tabular-nums mt-0.5">${formatUnitPrice(basePrice)}<span class="text-xs font-normal text-slate-500">/pc</span></div>
+                </div>
+                <div>
+                  <div class="text-xs text-sky-700 font-semibold">50k+ Bulk Tier</div>
+                  <div class="text-lg font-extrabold text-sky-700 tabular-nums mt-0.5">${formatUnitPrice(bestPrice)}<span class="text-xs font-normal text-sky-600">/pc</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Spacious Action Footer -->
+          <div class="px-6 sm:px-7 pb-6 sm:pb-7 flex items-center gap-3">
+            <button onclick="addToCart('${product.id}', ${product.moq})" class="flex-grow py-3 px-4 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition-all flex items-center justify-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              <span>Add ${product.moq.toLocaleString()} MOQ</span>
+            </button>
+            <button onclick="openProductModal('${product.id}')" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-[#EAF3FC] text-slate-700 hover:text-sky-700 font-semibold text-sm transition-all">
+              Specs
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 8. HOME SHOWCASE FILTERING
+    function filterHomeShowcase(category) {
+      document.querySelectorAll('.home-tab').forEach(btn => {
+        btn.classList.remove('bg-sky-600', 'text-white');
+        btn.classList.add('bg-[#F4F9FE]', 'text-sky-700');
+      });
+      const activeBtn = document.getElementById(`homeTab-${category}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-[#F4F9FE]', 'text-sky-700');
+        activeBtn.classList.add('bg-sky-600', 'text-white');
+      }
+
+      const items = category === 'all'
+        ? PRODUCTS.filter(p => p.featured)
+        : PRODUCTS.filter(p => p.category === category);
+
+      document.getElementById('homeFeaturedGrid').innerHTML = items.map(createProductCardHTML).join('');
+    }
+
+    // 9. CATALOG PAGE FILTERING & SORTING
+    function renderCatalog() {
+      const search = (document.getElementById('catalogSearchInput')?.value || '').toLowerCase().trim();
+      const cat = document.getElementById('catalogCategoryFilter')?.value || 'all';
+      const neck = document.getElementById('catalogNeckFilter')?.value || 'all';
+      const sort = document.getElementById('catalogSortFilter')?.value || 'featured';
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchesCat = cat === 'all' || p.category === cat;
+        const matchesNeck = neck === 'all' || p.neck === neck;
+        const matchesSearch = !search ||
+          p.name.toLowerCase().includes(search) ||
+          p.id.toLowerCase().includes(search) ||
+          p.material.toLowerCase().includes(search) ||
+          p.description.toLowerCase().includes(search);
+        return matchesCat && matchesNeck && matchesSearch;
+      });
+
+      if (sort === 'price-asc') {
+        filtered.sort((a, b) => getBasePrice(a) - getBasePrice(b));
+      } else if (sort === 'price-desc') {
+        filtered.sort((a, b) => getBasePrice(b) - getBasePrice(a));
+      } else if (sort === 'moq-asc') {
+        filtered.sort((a, b) => a.moq - b.moq);
+      }
+
+      document.getElementById('catalogResultCount').textContent = `Showing ${filtered.length} wholesale packaging SKU${filtered.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('catalogGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+            <h3 class="text-lg font-bold text-slate-900">No matching wholesale SKUs found</h3>
+            <p class="text-sm text-slate-500">Try clearing your neck finish or search filters, or contact our team for custom mold sourcing.</p>
+            <button onclick="resetCatalogFilters()" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Reset Filters</button>
+          </div>
+        `;
+      } else {
+        grid.innerHTML = filtered.map(createProductCardHTML).join('');
+      }
+    }
+
+    function resetCatalogFilters() {
+      document.getElementById('catalogSearchInput').value = '';
+      document.getElementById('catalogCategoryFilter').value = 'all';
+      document.getElementById('catalogNeckFilter').value = 'all';
+      document.getElementById('catalogSortFilter').value = 'featured';
+      renderCatalog();
+    }
+
+    // 10. PRODUCT TECHNICAL DETAIL MODAL
+    function openProductModal(sku) {
+      const p = PRODUCTS.find(item => item.id === sku);
+      if (!p) return;
+
+      document.getElementById('modalSkuBadge').textContent = p.id;
+      document.getElementById('modalCategoryBadge').textContent = p.category;
+
+      const tiersRows = p.tiers.map((t, idx) => `
+        <tr class="border-b border-slate-100 ${idx === p.tiers.length - 1 ? 'bg-sky-50/70 font-semibold text-sky-900' : ''}">
+          <td class="py-2.5 px-3 font-mono text-xs">${t.min.toLocaleString()} – ${t.max > 500000 ? '50,000+' : t.max.toLocaleString()} pcs</td>
+          <td class="py-2.5 px-3 font-mono text-xs font-bold text-sky-700">${formatUnitPrice(t.price)} / unit</td>
+          <td class="py-2.5 px-3 text-xs text-slate-500">${Math.round((1 - t.price / p.tiers[0].price) * 100)}% tier discount</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('productModalBody').innerHTML = `
+        <div class="grid md:grid-cols-12 gap-6 items-start">
+          <div class="md:col-span-5 bg-sky-50/80 rounded-2xl border border-sky-100 p-6 text-center space-y-3">
+            ${getPackagingSvg(p.svgType)}
+            <div class="text-xs font-mono text-slate-600">Neck Finish: <strong>${p.neck}</strong></div>
+            <div class="text-[11px] text-slate-500">CAD Drawing &amp; ISO Cert Included w/ PO</div>
+          </div>
+
+          <div class="md:col-span-7 space-y-4">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">${p.name}</h2>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${p.description}</p>
+
+            <!-- Technical Spec Grid -->
+            <div class="grid grid-cols-2 gap-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200/80">
+              <div><span class="text-slate-400">Resin Material:</span><div class="font-semibold text-slate-800">${p.material}</div></div>
+              <div><span class="text-slate-400">Capacity / Output:</span><div class="font-semibold text-slate-800">${p.capacity}</div></div>
+              <div><span class="text-slate-400">Case / Pallet Pack:</span><div class="font-semibold text-slate-800">${p.caseQty} pcs / ${p.palletCases} cases</div></div>
+              <div><span class="text-slate-400">Factory Lead Time:</span><div class="font-semibold text-slate-800">${p.leadTime}</div></div>
+            </div>
+
+            <!-- Volume Pricing Table -->
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Wholesale Volume Pricing Tiers</div>
+              <table class="w-full text-left border border-slate-200 rounded-xl overflow-hidden">
+                <thead class="bg-slate-100 text-[11px] font-bold text-slate-600">
+                  <tr>
+                    <th class="py-2 px-3">Order Quantity</th>
+                    <th class="py-2 px-3">Unit Price</th>
+                    <th class="py-2 px-3">Savings</th>
+                  </tr>
+                </thead>
+                <tbody>${tiersRows}</tbody>
+              </table>
+            </div>
+
+            <!-- Custom Quantity Add Controls -->
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <div class="flex items-center border border-slate-300 rounded-xl overflow-hidden bg-white">
+                <span class="px-3 text-xs font-semibold text-slate-500">Qty:</span>
+                <input id="modalCustomQty" type="number" step="1000" min="${p.moq}" value="${p.moq}" class="w-28 py-2.5 px-2 font-mono text-sm font-bold text-slate-900 focus:outline-none" />
+              </div>
+              <button onclick="addFromModal('${p.id}')" class="flex-grow py-3 px-5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition-all">
+                Add Bulk Lot to PO
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addFromModal(sku) {
+      const p = PRODUCTS.find(item => item.id === sku);
+      const inputVal = parseInt(document.getElementById('modalCustomQty').value, 10) || p.moq;
+      const finalQty = Math.max(inputVal, p.moq);
+      addToCart(sku, finalQty);
+      closeProductModal();
+    }
+
+    // 11. BULK CART & PURCHASE ORDER DRAWER
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (open) {
+        renderCart();
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function addToCart(sku, qty) {
+      const existing = state.cart.find(item => item.sku === sku);
+      if (existing) {
+        existing.qty += qty;
+      } else {
+        state.cart.push({ sku, qty });
+      }
+      updateCartBadge();
+      renderCart();
+      showToast(`Added ${qty.toLocaleString()} units of ${sku} to Bulk Order`);
+    }
+
+    function addSampleKitToCart() {
+      const existing = state.cart.find(item => item.sku === 'KP-SAMPLE-KIT');
+      if (!existing) {
+        state.cart.push({ sku: 'KP-SAMPLE-KIT', qty: 1 });
+      }
+      updateCartBadge();
+      toggleCartDrawer(true);
+      showToast('Complimentary R&D Sample Kit added to your PO');
+    }
+
+    function updateCartItemQty(sku, delta) {
+      const item = state.cart.find(i => i.sku === sku);
+      if (!item) return;
+      if (sku === 'KP-SAMPLE-KIT') {
+        removeCartItem(sku);
+        return;
+      }
+      const product = PRODUCTS.find(p => p.id === sku);
+      const step = 5000;
+      const newQty = item.qty + delta * step;
+      if (newQty < product.moq) {
+        removeCartItem(sku);
+      } else {
+        item.qty = newQty;
+        renderCart();
+        updateCartBadge();
+      }
+    }
+
+    function removeCartItem(sku) {
+      state.cart = state.cart.filter(i => i.sku !== sku);
+      renderCart();
+      updateCartBadge();
+    }
+
+    function updateCartBadge() {
+      document.getElementById('cartBadgeCount').textContent = state.cart.length;
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 mx-auto flex items-center justify-center">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            </div>
+            <h3 class="font-bold text-slate-900">Your Bulk Order is Empty</h3>
+            <p class="text-xs text-slate-500 max-w-xs mx-auto">Browse our wholesale catalog or load a previous PO from Order Again.</p>
+            <button onclick="toggleCartDrawer(false); navigateTo('catalog');" class="px-4 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold">Browse Wholesale Catalog</button>
+          </div>
+        `;
+        document.getElementById('cartTotalUnits').textContent = '0 pcs (0 pallets)';
+        document.getElementById('cartTotalSavings').textContent = '-$0.00';
+        document.getElementById('cartGrandTotal').textContent = '$0.00';
+        return;
+      }
+
+      let subtotal = 0;
+      let totalSavings = 0;
+      let totalUnits = 0;
+      let totalPallets = 0;
+
+      container.innerHTML = state.cart.map(item => {
+        if (item.sku === 'KP-SAMPLE-KIT') {
+          return `
+            <div class="p-4 rounded-xl border border-sky-200 bg-sky-50/70 flex items-center justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] font-bold text-sky-700">KP-SAMPLE-KIT</span>
+                <div class="font-bold text-slate-900 text-sm">KorPack R&amp;D Physical Sample Pack (12 Assorted SKUs)</div>
+                <div class="text-xs text-emerald-700 font-semibold mt-0.5">$0.00 — Complimentary Corporate Sample</div>
+              </div>
+              <button onclick="removeCartItem('KP-SAMPLE-KIT')" class="text-xs text-slate-400 hover:text-rose-600 font-semibold">Remove</button>
+            </div>
+          `;
+        }
+
+        const p = PRODUCTS.find(prod => prod.id === item.sku);
+        const unitPrice = getUnitPriceForQty(p, item.qty);
+        const basePrice = getBasePrice(p);
+        const lineTotal = unitPrice * item.qty;
+        const lineSavings = (basePrice - unitPrice) * item.qty;
+        const cartons = Math.ceil(item.qty / p.caseQty);
+        const pallets = Math.max(1, Math.ceil(cartons / p.palletCases));
+
+        subtotal += lineTotal;
+        totalSavings += lineSavings;
+        totalUnits += item.qty;
+        totalPallets += pallets;
+
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-white space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-xs font-bold text-sky-700">${p.id}</span>
+                  <span class="text-[11px] text-slate-400">${p.neck}</span>
+                </div>
+                <h4 class="font-bold text-slate-900 text-sm mt-0.5">${p.name}</h4>
+              </div>
+              <button onclick="removeCartItem('${p.id}')" class="text-slate-400 hover:text-rose-600 text-xs">✕</button>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-lg text-xs">
+              <div>
+                <span class="text-slate-500">Tier Rate:</span>
+                <strong class="font-mono text-sky-700 ml-1">${formatUnitPrice(unitPrice)}/pc</strong>
+              </div>
+              <div class="font-extrabold text-slate-900 tabular-nums">${formatCurrency(lineTotal)}</div>
+            </div>
+
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <button onclick="updateCartItemQty('${p.id}', -1)" class="w-7 h-7 rounded-lg border border-slate-200 hover:bg-sky-50 font-bold text-slate-700">-5k</button>
+                <span class="px-2.5 font-mono text-xs font-bold text-slate-900 tabular-nums">${item.qty.toLocaleString()} pcs</span>
+                <button onclick="updateCartItemQty('${p.id}', 1)" class="w-7 h-7 rounded-lg border border-slate-200 hover:bg-sky-50 font-bold text-slate-700">+5k</button>
+              </div>
+              <span class="text-[11px] text-slate-500">≈ ${pallets} pallet${pallets > 1 ? 's' : ''}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const freightChoice = document.getElementById('cartFreightTerm').value;
+      const freightCost = freightChoice === 'DDP Los Angeles' && totalUnits > 0 ? 420 : 0;
+
+      document.getElementById('cartTotalUnits').textContent = `${totalUnits.toLocaleString()} pcs (${totalPallets} pallets)`;
+      document.getElementById('cartTotalSavings').textContent = `-${formatCurrency(totalSavings)}`;
+      document.getElementById('cartGrandTotal').textContent = formatCurrency(subtotal + freightCost);
+    }
+
+    function submitPurchaseOrder() {
+      if (state.cart.length === 0) {
+        showToast('Please add at least one wholesale SKU before submitting a PO.');
+        return;
+      }
+
+      const newPoNum = 'PO-2026-' + Math.floor(9000 + Math.random() * 999);
+      const today = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+      const freightChoice = document.getElementById('cartFreightTerm').value;
+
+      state.pastOrders.unshift({
+        poNumber: newPoNum,
+        date: today,
+        status: 'Processing (Factory Allocation)',
+        destination: `${state.user.company} — ${freightChoice}`,
+        items: state.cart.filter(i => i.sku !== 'KP-SAMPLE-KIT').map(i => ({ ...i }))
+      });
+
+      // Fallback if only sample kit was ordered
+      if (state.pastOrders[0].items.length === 0) {
+        state.pastOrders[0].items.push({ sku: 'KP-BT101', qty: 5000 });
+      }
+
+      state.cart = [];
+      updateCartBadge();
+      renderCart();
+      document.getElementById('navPoCount').textContent = state.pastOrders.length;
+      toggleCartDrawer(false);
+      navigateTo('reorder');
+      showToast(`Purchase Order ${newPoNum} submitted! Saved to Order Again history.`);
+    }
+
+    // 12. ORDER AGAIN / PAST PURCHASE ORDERS
+    function renderPastOrders() {
+      document.getElementById('reorderCompanyDisplay').textContent = state.user.loggedIn
+        ? `${state.user.company} (${state.user.name})`
+        : 'Guest Enterprise Preview (Sign in for custom ledger)';
+
+      const container = document.getElementById('pastOrdersContainer');
+      container.innerHTML = state.pastOrders.map((po, poIndex) => {
+        let poTotal = 0;
+        const itemsHtml = po.items.map(item => {
+          const p = PRODUCTS.find(prod => prod.id === item.sku) || PRODUCTS[0];
+          const unitPrice = getUnitPriceForQty(p, item.qty);
+          const lineTotal = unitPrice * item.qty;
+          poTotal += lineTotal;
+
+          return `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-3 border-b border-slate-100 last:border-b-0">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center shrink-0">
+                  <span class="font-mono text-[10px] font-bold text-sky-700">${p.id}</span>
+                </div>
+                <div>
+                  <div class="font-bold text-slate-900 text-sm">${p.name}</div>
+                  <div class="text-xs text-slate-500">Neck: ${p.neck} • Ordered: <strong class="text-slate-700">${item.qty.toLocaleString()} pcs</strong> @ ${formatUnitPrice(unitPrice)}/pc</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-4">
+                <span class="font-mono font-bold text-sm text-slate-900 tabular-nums">${formatCurrency(lineTotal)}</span>
+                <button onclick="addToCart('${p.id}', ${item.qty})" class="px-3 py-1.5 rounded-lg border border-sky-200 bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-semibold transition-all">
+                  + Reorder SKU
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-6 py-4 bg-sky-50/70 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                <div>
+                  <div class="text-[11px] uppercase font-bold text-slate-400">Purchase Order</div>
+                  <div class="font-mono font-extrabold text-slate-900 text-sm">${po.poNumber}</div>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase font-bold text-slate-400">Order Date</div>
+                  <div class="text-xs font-semibold text-slate-700">${po.date}</div>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase font-bold text-slate-400">Delivery Hub</div>
+                  <div class="text-xs font-semibold text-slate-700">${po.destination}</div>
+                </div>
+                <div>
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    ${po.status}
+                  </span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <div class="text-right mr-2">
+                  <div class="text-[11px] text-slate-500">PO Total</div>
+                  <div class="font-extrabold text-sky-700 text-base tabular-nums">${formatCurrency(poTotal)}</div>
+                </div>
+                <button onclick="reorderEntirePo(${poIndex})" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-xs transition-all flex items-center gap-1.5">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                  <span>Reorder Entire PO</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="px-6 py-2">
+              ${itemsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function reorderEntirePo(poIndex) {
+      const po = state.pastOrders[poIndex];
+      if (!po) return;
+      po.items.forEach(item => {
+        const existing = state.cart.find(c => c.sku === item.sku);
+        if (existing) {
+          existing.qty += item.qty;
+        } else {
+          state.cart.push({ sku: item.sku, qty: item.qty });
+        }
+      });
+      updateCartBadge();
+      toggleCartDrawer(true);
+      showToast(`Loaded all SKUs from ${po.poNumber} into active Bulk Order`);
+    }
+
+    // 13. AUTHENTICATION (SIGN IN & REGISTER)
+    function switchAuthTab(tab) {
+      const signInForm = document.getElementById('signInForm');
+      const registerForm = document.getElementById('registerForm');
+      const tabSignIn = document.getElementById('authTabSignIn');
+      const tabRegister = document.getElementById('authTabRegister');
+
+      if (tab === 'signin') {
+        signInForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabSignIn.className = 'py-4 text-sm font-bold text-sky-700 bg-white border-b-2 border-sky-600 transition-all';
+        tabRegister.className = 'py-4 text-sm font-semibold text-slate-500 hover:text-slate-800 transition-all';
+      } else {
+        signInForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        tabRegister.className = 'py-4 text-sm font-bold text-sky-700 bg-white border-b-2 border-sky-600 transition-all';
+        tabSignIn.className = 'py-4 text-sm font-semibold text-slate-500 hover:text-slate-800 transition-all';
+      }
+    }
+
+    function updateAuthUI() {
+      const headerAuthText = document.getElementById('headerAuthText');
+      const topAccountStatus = document.getElementById('topAccountStatus');
+      const loggedInBox = document.getElementById('loggedInAccountBox');
+
+      if (state.user.loggedIn) {
+        headerAuthText.textContent = state.user.company.split(' ')[0] + ' Buyer';
+        topAccountStatus.innerHTML = `Signed in: <strong class="text-sky-800">${state.user.company}</strong>`;
+        loggedInBox.classList.remove('hidden');
+        document.getElementById('authCurrentCompany').textContent = `${state.user.company} (${state.user.email})`;
+      } else {
+        headerAuthText.textContent = 'Sign In';
+        topAccountStatus.textContent = 'B2B Wholesale Portal';
+        loggedInBox.classList.add('hidden');
+      }
+    }
+
+    function demoLogin() {
+      state.user = {
+        loggedIn: true,
+        name: 'Ji-Hoon Park',
+        company: 'Olive Young Global Sourcing',
+        email: 'sourcing@oliveyoung-global.com'
+      };
+      updateAuthUI();
+      showToast('Signed in as Olive Young Global Sourcing');
+      navigateTo('home');
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const companyGuess = email.includes('daiso') ? 'Daiso Korea Merchandising' : 'Olive Young Global Sourcing';
+      state.user = {
+        loggedIn: true,
+        name: 'Corporate Buyer',
+        company: companyGuess,
+        email: email
+      };
+      updateAuthUI();
+      showToast(`Welcome back, ${companyGuess}`);
+      navigateTo('home');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const company = document.getElementById('regCompany').value;
+      const name = document.getElementById('regName').value;
+      const email = document.getElementById('regEmail').value;
+
+      state.user = {
+        loggedIn: true,
+        name: name,
+        company: company,
+        email: email
+      };
+      updateAuthUI();
+      showToast(`Corporate account created for ${company}`);
+      navigateTo('catalog');
+    }
+
+    function logoutUser() {
+      state.user.loggedIn = false;
+      updateAuthUI();
+      showToast('Signed out of corporate account');
+    }
+
+    // 14. CONTACT FORM HANDLER
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactQuoteForm').classList.add('hidden');
+      document.getElementById('contactSuccessBox').classList.remove('hidden');
+      showToast('Bulk quote request sent to KorPack Account Desk');
+    }
+
+    function resetContactForm() {
+      document.getElementById('contactQuoteForm').reset();
+      document.getElementById('contactQuoteForm').classList.remove('hidden');
+      document.getElementById('contactSuccessBox').classList.add('hidden');
+    }
+
+    // 15. TOAST NOTIFICATION
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+
+    // 16. INITIALIZE ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      initHeroCalculator();
+      filterHomeShowcase('all');
+      renderCatalog();
+      renderPastOrders();
+      updateAuthUI();
+      updateCartBadge();
+    });
+  </script>
+</body>
+</html>

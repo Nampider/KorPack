@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 mx-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none">
+            <path d="M32 30C32 24 36 20 42 20H58C64 20 68 24 68 30V36H32V30Z" fill="#7DD3FC" stroke="#0284C7" stroke-width="2"/>
+            <rect x="30" y="36" width="40" height="34" rx="4" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.4"/>
+            <rect x="44" y="32" width="12" height="6" rx="1.5" fill="#0284C7"/>
+            <line x1="34" y1="54" x2="66" y2="54" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="50" y="64" text-anchor="middle" fill="#0369A1" font-size="6.5" font-family="monospace" font-weight="bold">28/410 PP</text>
+          </svg>

@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/600.css";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --color-ice-50: #f8fbff;
+  --color-ice-100: #f0f7ff;
+  --color-ice-200: #e0f2fe;
+  --color-ice-300: #bae6fd;
+}
+body {
+  background: #fff;
+  color: #0f172a;
+  -webkit-font-smoothing: antialiased;
+}
+button,
+a,
+select,
+input[type="range"] {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+:focus-visible {
+  outline: 3px solid #0284c7;
+  outline-offset: 3px;
+}
+.fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+@layer components {
+  .page-width {
+    @apply w-full max-w-[1600px] mx-auto px-6 lg:px-12;
+  }
+  .primary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-700;
+  }
+  .secondary-button {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-sky-50;
+  }
+  .field {
+    @apply w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-800 focus:bg-white;
+  }
+  .field-label {
+    @apply mb-2 block text-sm font-semibold text-slate-700;
+  }
+}
+dialog {
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+dialog::backdrop {
+  background: rgb(15 23 42 / 0.4);
+  backdrop-filter: blur(4px);
+}

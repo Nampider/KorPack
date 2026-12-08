@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="w-24 h-24 mx-auto drop-shadow-xs transition-transform duration-300 group-hover:scale-105" viewBox="0 0 100 100" fill="none">
+            <rect x="40" y="10" width="20" height="9" rx="2" fill="#0369A1"/>
+            <path d="M30 30C30 23 40 19 40 19H60C60 19 70 23 70 30V85C70 87.8 67.8 90 65 90H35C32.2 90 30 87.8 30 85V30Z" fill="#F8FAFC" stroke="#0284C7" stroke-width="2.2"/>
+            <rect x="36" y="42" width="28" height="34" rx="3" fill="#E0F2FE"/>
+            <text x="50" y="61" text-anchor="middle" fill="#0369A1" font-size="6.5" font-family="monospace" font-weight="bold">500ML HDPE</text>
+          </svg>

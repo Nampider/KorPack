@@ -1,0 +1,344 @@
+[
+  {
+    "id": "KP-BT101",
+    "name": "250ml Boston Round Clear PET Bottle",
+    "category": "Bottles",
+    "material": "Virgin PET (PCR Available)",
+    "neck": "24/410",
+    "capacity": "250 ml (8.4 oz)",
+    "moq": 5000,
+    "caseQty": 400,
+    "palletCases": 24,
+    "leadTime": "5–7 Business Days",
+    "featured": true,
+    "badge": "Top Retail Seller",
+    "description": "Crystal-clear, impact-resistant PET bottle ideal for shampoos, body washes, hand sanitizers, and Daiso/Olive Young personal care lines.",
+    "tiers": [
+      {
+        "min": 5000,
+        "max": 9999,
+        "price": 0.145
+      },
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.128
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.112
+      },
+      {
+        "min": 50000,
+        "max": 9999999,
+        "price": 0.094
+      }
+    ],
+    "svgType": "boston-bottle"
+  },
+  {
+    "id": "KP-PM301",
+    "name": "24/410 Ribbed Lotion Dispenser Pump (2.0cc)",
+    "category": "Pumps & Sprayers",
+    "material": "PP + 304 Stainless Spring",
+    "neck": "24/410",
+    "capacity": "2.0 cc / stroke",
+    "moq": 5000,
+    "caseQty": 1000,
+    "palletCases": 30,
+    "leadTime": "3–5 Business Days",
+    "featured": true,
+    "badge": "Pairs w/ KP-BT101",
+    "description": "Lock-down saddle head lotion pump engineered for high-viscosity creams, cleansers, and soaps. Leak-tested for e-commerce and retail transit.",
+    "tiers": [
+      {
+        "min": 5000,
+        "max": 9999,
+        "price": 0.11
+      },
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.095
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.082
+      },
+      {
+        "min": 50000,
+        "max": 9999999,
+        "price": 0.068
+      }
+    ],
+    "svgType": "lotion-pump"
+  },
+  {
+    "id": "KP-CP204",
+    "name": "28/410 Smooth Flip-Top Dispensing Cap",
+    "category": "Caps & Closures",
+    "material": "High-Gloss Polypropylene (PP)",
+    "neck": "28/410",
+    "capacity": "3.0 mm Orifice",
+    "moq": 10000,
+    "caseQty": 2500,
+    "palletCases": 32,
+    "leadTime": "3–5 Business Days",
+    "featured": true,
+    "badge": "High Volume Essential",
+    "description": "Snap-hinge flip-top closure with crab-claw inner seal ring to eliminate liner costs while preventing leaks in bulk retail distribution.",
+    "tiers": [
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.042
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.036
+      },
+      {
+        "min": 50000,
+        "max": 99999,
+        "price": 0.031
+      },
+      {
+        "min": 100000,
+        "max": 9999999,
+        "price": 0.025
+      }
+    ],
+    "svgType": "flip-cap"
+  },
+  {
+    "id": "KP-BT108",
+    "name": "50ml Airless Cosmetic Treatment Bottle",
+    "category": "Bottles",
+    "material": "AS Outer / PP Piston",
+    "neck": "Wide-Mouth",
+    "capacity": "50 ml (1.7 oz)",
+    "moq": 5000,
+    "caseQty": 300,
+    "palletCases": 28,
+    "leadTime": "7–10 Business Days",
+    "featured": true,
+    "badge": "K-Beauty Favorite",
+    "description": "Vacuum-piston airless dispenser protecting vitamin C serums, foundations, and active botanical formulas from oxidation with 98% evacuation rate.",
+    "tiers": [
+      {
+        "min": 5000,
+        "max": 9999,
+        "price": 0.42
+      },
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.375
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.33
+      },
+      {
+        "min": 50000,
+        "max": 9999999,
+        "price": 0.285
+      }
+    ],
+    "svgType": "airless-bottle"
+  },
+  {
+    "id": "KP-PM312",
+    "name": "20/410 Fine-Mist Cosmetic Sprayer + Overcap",
+    "category": "Pumps & Sprayers",
+    "material": "PP + Clear Hood",
+    "neck": "20/410",
+    "capacity": "0.14 cc ultra-fine mist",
+    "moq": 10000,
+    "caseQty": 1500,
+    "palletCases": 30,
+    "leadTime": "4–6 Business Days",
+    "featured": true,
+    "badge": "Toner & Mist Standard",
+    "description": "Produces an ultra-even 35° micro-mist plume ideal for facial toners, setting sprays, and travel-size retail mist bottles.",
+    "tiers": [
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.088
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.076
+      },
+      {
+        "min": 50000,
+        "max": 99999,
+        "price": 0.065
+      },
+      {
+        "min": 100000,
+        "max": 9999999,
+        "price": 0.055
+      }
+    ],
+    "svgType": "mist-sprayer"
+  },
+  {
+    "id": "KP-JR402",
+    "name": "100g Double-Wall Frost Cream Jar + Shive",
+    "category": "Cosmetic Jars",
+    "material": "PP Inner + PMMA Outer",
+    "neck": "Wide-Mouth",
+    "capacity": "100 g / 100 ml",
+    "moq": 5000,
+    "caseQty": 250,
+    "palletCases": 24,
+    "leadTime": "6–8 Business Days",
+    "featured": true,
+    "badge": "Heavy-Wall Luxury",
+    "description": "Thick-wall matte frosted jar with inner protective pull-tab disc for moisturizers, hair masks, and cleansing balms.",
+    "tiers": [
+      {
+        "min": 5000,
+        "max": 9999,
+        "price": 0.31
+      },
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.275
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.24
+      },
+      {
+        "min": 50000,
+        "max": 9999999,
+        "price": 0.205
+      }
+    ],
+    "svgType": "cosmetic-jar"
+  },
+  {
+    "id": "KP-BT115",
+    "name": "500ml HDPE Matte White Cleanser Bottle",
+    "category": "Bottles",
+    "material": "High-Density Polyethylene (HDPE)",
+    "neck": "28/410",
+    "capacity": "500 ml (16.9 oz)",
+    "moq": 5000,
+    "caseQty": 240,
+    "palletCases": 20,
+    "leadTime": "5–7 Business Days",
+    "featured": false,
+    "badge": "Chemical Resistant",
+    "description": "Soft-touch matte HDPE cylinder engineered for household detergents, bulk refilling stations, and body lotions.",
+    "tiers": [
+      {
+        "min": 5000,
+        "max": 9999,
+        "price": 0.195
+      },
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.172
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.15
+      },
+      {
+        "min": 50000,
+        "max": 9999999,
+        "price": 0.13
+      }
+    ],
+    "svgType": "hdpe-bottle"
+  },
+  {
+    "id": "KP-CP219",
+    "name": "20/410 Glass Pipette Dropper Closure Assembly",
+    "category": "Caps & Closures",
+    "material": "Silicone Bulb + Borosilicate Pipette",
+    "neck": "20/410",
+    "capacity": "72 mm calibrated glass",
+    "moq": 10000,
+    "caseQty": 1200,
+    "palletCases": 28,
+    "leadTime": "5–8 Business Days",
+    "featured": false,
+    "badge": "Serum Precision",
+    "description": "Tamper-evident ribbed collar dropper with chemical-resistant nitrile/silicone teat for essential oils and ampoules.",
+    "tiers": [
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.135
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.118
+      },
+      {
+        "min": 50000,
+        "max": 99999,
+        "price": 0.102
+      },
+      {
+        "min": 100000,
+        "max": 9999999,
+        "price": 0.089
+      }
+    ],
+    "svgType": "dropper-cap"
+  },
+  {
+    "id": "KP-CP225",
+    "name": "24/410 Press-Top Disc Cap (White / Natural)",
+    "category": "Caps & Closures",
+    "material": "Polypropylene (PP)",
+    "neck": "24/410",
+    "capacity": "One-Hand Press",
+    "moq": 10000,
+    "caseQty": 3000,
+    "palletCases": 32,
+    "leadTime": "3–4 Business Days",
+    "featured": false,
+    "badge": "Value Bulk Closure",
+    "description": "Clean cylindrical disc-top closure for travel-size hotel amenities, conditioners, and variety retail packs.",
+    "tiers": [
+      {
+        "min": 10000,
+        "max": 24999,
+        "price": 0.038
+      },
+      {
+        "min": 25000,
+        "max": 49999,
+        "price": 0.032
+      },
+      {
+        "min": 50000,
+        "max": 99999,
+        "price": 0.027
+      },
+      {
+        "min": 100000,
+        "max": 9999999,
+        "price": 0.022
+      }
+    ],
+    "svgType": "flip-cap"
+  }
+]
