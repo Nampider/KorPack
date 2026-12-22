@@ -2,6 +2,7 @@
   {
     "id": "KP-BT101",
     "name": "250ml Boston Round Clear PET Bottle",
+    "shortName": "Clear PET bottle, 250 ml",
     "category": "Bottles",
     "material": "Virgin PET (PCR Available)",
     "neck": "24/410",
@@ -40,6 +41,7 @@
   {
     "id": "KP-PM301",
     "name": "24/410 Ribbed Lotion Dispenser Pump (2.0cc)",
+    "shortName": "Lotion pump, 2.0 cc",
     "category": "Pumps & Sprayers",
     "material": "PP + 304 Stainless Spring",
     "neck": "24/410",
@@ -78,6 +80,7 @@
   {
     "id": "KP-CP204",
     "name": "28/410 Smooth Flip-Top Dispensing Cap",
+    "shortName": "Flip-top cap",
     "category": "Caps & Closures",
     "material": "High-Gloss Polypropylene (PP)",
     "neck": "28/410",
@@ -116,6 +119,7 @@
   {
     "id": "KP-BT108",
     "name": "50ml Airless Cosmetic Treatment Bottle",
+    "shortName": "Airless bottle, 50 ml",
     "category": "Bottles",
     "material": "AS Outer / PP Piston",
     "neck": "Wide-Mouth",
@@ -154,6 +158,7 @@
   {
     "id": "KP-PM312",
     "name": "20/410 Fine-Mist Cosmetic Sprayer + Overcap",
+    "shortName": "Fine-mist sprayer",
     "category": "Pumps & Sprayers",
     "material": "PP + Clear Hood",
     "neck": "20/410",
@@ -192,6 +197,7 @@
   {
     "id": "KP-JR402",
     "name": "100g Double-Wall Frost Cream Jar + Shive",
+    "shortName": "Cream jar, 100 g",
     "category": "Cosmetic Jars",
     "material": "PP Inner + PMMA Outer",
     "neck": "Wide-Mouth",
@@ -230,6 +236,7 @@
   {
     "id": "KP-BT115",
     "name": "500ml HDPE Matte White Cleanser Bottle",
+    "shortName": "White HDPE bottle, 500 ml",
     "category": "Bottles",
     "material": "High-Density Polyethylene (HDPE)",
     "neck": "28/410",
@@ -268,6 +275,7 @@
   {
     "id": "KP-CP219",
     "name": "20/410 Glass Pipette Dropper Closure Assembly",
+    "shortName": "Glass dropper cap",
     "category": "Caps & Closures",
     "material": "Silicone Bulb + Borosilicate Pipette",
     "neck": "20/410",
@@ -306,6 +314,7 @@
   {
     "id": "KP-CP225",
     "name": "24/410 Press-Top Disc Cap (White / Natural)",
+    "shortName": "Disc cap",
     "category": "Caps & Closures",
     "material": "Polypropylene (PP)",
     "neck": "24/410",

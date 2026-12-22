@@ -58,7 +58,7 @@ button:disabled {
 }
 @layer components {
   .page-width {
-    @apply w-full max-w-[1600px] mx-auto px-6 lg:px-12;
+    @apply w-full max-w-[1760px] mx-auto px-5 sm:px-8 xl:px-12;
   }
   .primary-button {
     @apply inline-flex items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-sky-700;
@@ -67,7 +67,10 @@ button:disabled {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-sky-50;
   }
   .field {
-    @apply w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-800 focus:bg-white;
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-base text-slate-900;
+  }
+  .page-title {
+    @apply text-3xl font-extrabold tracking-tight text-slate-900;
   }
   .field-label {
     @apply mb-2 block text-sm font-semibold text-slate-700;

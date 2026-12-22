@@ -20,11 +20,11 @@ Official setup references: [Next.js installation](https://nextjs.org/docs/app/ge
 src/
   app/                 Routes, shared layout, metadata, global styles
     page.tsx           Home
-    catalog/           Catalog
+    catalog/           Redirect to the home item list
     orders/            Order history/reorder
     contact/           Quote/sample inquiry
     account/           Buyer account preview
-  components/          Page sections, header/footer, product cards, estimator, dialogs
+  components/          Page sections, header/footer, price demo, item list, dialogs
   data/                Typed-at-import reference product/order fixtures
   lib/
     catalog.ts         Product/cart/order types, pricing, MOQ and totals

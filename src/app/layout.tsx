@@ -6,7 +6,7 @@ import { Footer } from "@/components/footer";
 import { Overlays } from "@/components/overlays";
 export const metadata: Metadata = {
   title: {
-    default: "KorPack | Wholesale Bottles, Caps & Packaging",
+    default: "KorPack | Wholesale bottles, caps and pumps",
     template: "%s | KorPack",
   },
   description:

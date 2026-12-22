@@ -37,6 +37,8 @@ interface Store {
   cartOpen: boolean;
   selectedProduct: Product | null;
   toast: string;
+  search: string;
+  setSearch: (value: string) => void;
   setFreight: (value: FreightTerm) => void;
   setUser: (user: Buyer | null) => void;
   setCartOpen: (open: boolean) => void;
@@ -63,6 +65,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [toast, setToast] = useState("");
+  const [search, setSearch] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const router = useRouter();
   function notify(message: string) {
@@ -105,8 +108,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setCart(addCartItem(cart, sku, qty));
       notify(
         sku === SAMPLE_SKU
-          ? "Complimentary sample kit added to your draft."
-          : `Added ${qty.toLocaleString("en-US")} units of ${sku} to your draft.`,
+          ? "Added a free sample kit to your order."
+          : `Added ${qty.toLocaleString("en-US")} × ${findProduct(sku)?.shortName ?? sku} to your order.`,
       );
     } catch (error) {
       notify((error as Error).message);
@@ -122,7 +125,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const qty = item.qty + delta;
     if (qty < product.moq) {
       notify(
-        `Minimum order is ${product.moq.toLocaleString("en-US")} units. Use Remove to delete this lot.`,
+        `Minimum order is ${product.moq.toLocaleString("en-US")} units. Use Remove to delete this item.`,
       );
       return;
     }
@@ -153,7 +156,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setCart([]);
     setCartOpen(false);
     router.push("/orders");
-    notify("Demo PO saved in this browser. No order was sent to KorPack.");
+    notify("Order saved in this browser. Nothing was sent to KorPack.");
   }
   function reorder(order: Order) {
     try {
@@ -162,7 +165,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         next = addCartItem(next, item.sku, item.qty);
       setCart(next);
       setCartOpen(true);
-      notify("Previous quantities loaded using current demo pricing.");
+      notify("Added your past items at current prices.");
     } catch (error) {
       notify((error as Error).message);
     }
@@ -178,6 +181,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         cartOpen,
         selectedProduct,
         toast,
+        search,
+        setSearch,
         setFreight,
         setUser,
         setCartOpen,

@@ -1,128 +1,56 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import type { FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useStore } from "@/state/store";
 import { Field } from "./contact";
 export function Account() {
-  const [tab, setTab] = useState<"signin" | "register">("signin");
   const { user, setUser, notify } = useStore();
   const router = useRouter();
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     setUser({
-      name: String(data.get("name") || "Demo Buyer"),
-      company: String(data.get("company") || "Demo Sourcing Company"),
+      name: "Demo buyer",
+      company: String(data.get("company")),
       email: String(data.get("email")),
     });
-    notify("Demo buyer session started. No account was created.");
-    router.push("/catalog");
-  }
-  function demoLogin() {
-    setUser({
-      name: "Alex Kim",
-      company: "Demo Beauty Sourcing",
-      email: "buyer@example.com",
-    });
-    notify("Demo buyer session started.");
+    notify("Signed in for this visit. No account was created.");
     router.push("/");
   }
   return (
-    <section className="min-h-[80vh] bg-[#F4F9FE] py-14 sm:py-20">
-      <div className="mx-auto max-w-lg px-6">
-        <h1 className="mb-6 text-center text-3xl font-extrabold">
-          Corporate Buyer Portal
-        </h1>
-        <div className="overflow-hidden rounded-3xl bg-white shadow-lg shadow-slate-200/60">
-          <div className="grid grid-cols-2 border-b border-slate-100 bg-slate-50/70">
-            {(["signin", "register"] as const).map((value) => (
+    <section className="py-10 sm:py-14">
+      <div className="page-width">
+        <div className="mx-auto max-w-md">
+          {user ? (
+            <>
+              <h1 className="page-title">Account</h1>
+              <p className="mt-4 font-semibold break-words">{user.company}</p>
+              <p className="break-all text-slate-600">{user.email}</p>
               <button
-                key={value}
-                onClick={() => setTab(value)}
-                aria-pressed={tab === value}
-                className={`py-4 text-sm font-semibold ${tab === value ? "border-b-2 border-sky-600 bg-white text-sky-700" : "text-slate-500"}`}
+                className="secondary-button mt-6"
+                onClick={() => {
+                  setUser(null);
+                  notify("Signed out.");
+                }}
               >
-                {value === "signin"
-                  ? "Corporate Sign In"
-                  : "Create B2B Account"}
+                Sign out
               </button>
-            ))}
-          </div>
-          <div className="p-7 sm:p-9">
-            <div className="mb-6 space-y-3 rounded-2xl bg-[#F4F9FE] p-4">
-              <h2 className="text-sm font-bold text-sky-800">
-                Explore the Buyer Portal
-              </h2>
-              <p className="text-sm text-slate-600">
-                Demo mode. Use sample details; no password or real account is
-                needed. The demo session lasts for this visit only.
+            </>
+          ) : (
+            <>
+              <h1 className="page-title">Sign in</h1>
+              <p className="mt-2 text-slate-600">
+                This is a preview. Use made-up details; no password needed.
               </p>
-              <button
-                type="button"
-                className="primary-button text-xs"
-                onClick={demoLogin}
-              >
-                1-Click Demo Login
-              </button>
-            </div>
-            <form key={tab} className="space-y-4" onSubmit={submit}>
-              {tab === "register" && (
-                <>
-                  <Field
-                    label="Company / Organization Name *"
-                    name="company"
-                    placeholder="Example Beauty Co."
-                    required
-                  />
-                  <Field
-                    label="Buyer Full Name *"
-                    name="name"
-                    placeholder="Alex Kim"
-                    required
-                  />
-                  <div>
-                    <label htmlFor="business-category" className="field-label">
-                      Primary Packaging Category
-                    </label>
-                    <select id="business-category" className="field">
-                      <option>Cosmetics &amp; Skincare Packaging</option>
-                      <option>Household &amp; Retail Goods</option>
-                      <option>Beverage &amp; Food Grade Bottles</option>
-                      <option>OEM / Contract Filling</option>
-                    </select>
-                  </div>
-                </>
-              )}
-              <Field
-                label="Corporate Email Address *"
-                name="email"
-                type="email"
-                placeholder="buyer@example.com"
-                required
-              />
-              <button className="primary-button w-full" type="submit">
-                {tab === "signin"
-                  ? "Preview Sign In"
-                  : "Preview Corporate Account"}
-              </button>
-            </form>
-            {user && (
-              <div className="mt-6 space-y-3 border-t border-slate-100 pt-5">
-                <p className="text-xs text-slate-500">Current demo buyer</p>
-                <p className="text-sm font-bold">{user.company}</p>
-                <p className="text-sm break-all text-slate-600">{user.email}</p>
-                <button
-                  className="secondary-button"
-                  onClick={() => {
-                    setUser(null);
-                    notify("Demo buyer signed out.");
-                  }}
-                >
-                  Sign Out
+              <form className="mt-8 space-y-5" onSubmit={submit}>
+                <Field label="Company" name="company" required />
+                <Field label="Email" name="email" type="email" required />
+                <button className="primary-button" type="submit">
+                  Sign in
                 </button>
-              </div>
-            )}
-          </div>
+              </form>
+            </>
+          )}
         </div>
       </div>
     </section>

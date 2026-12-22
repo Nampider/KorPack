@@ -8,6 +8,7 @@ export interface PriceTier {
 export interface Product {
   id: string;
   name: string;
+  shortName: string;
   category: string;
   material: string;
   neck: string;
@@ -45,6 +46,8 @@ export const money = (amount: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
     amount,
   );
+export const neckLabel = (product: Product) =>
+  product.neck === "Wide-Mouth" ? "Wide mouth" : `${product.neck} neck`;
 export const unitPriceLabel = (amount: number) => `$${amount.toFixed(3)}`;
 export const count = (amount: number) => amount.toLocaleString("en-US");
 

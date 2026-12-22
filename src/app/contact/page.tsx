@@ -1,5 +1,5 @@
 import { Contact } from "@/components/contact";
-export const metadata = { title: "Contact & Custom Quotes" };
+export const metadata = { title: "Contact" };
 export default function ContactPage() {
   return <Contact />;
 }
