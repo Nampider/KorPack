@@ -8,13 +8,14 @@ import { migrate } from "drizzle-orm/pglite/migrator";
 import { findCompany, registerCompany, type Company } from "./accounts";
 import {
   answerQuote,
+  approveCompany,
   closeQuote,
   createQuote,
   getQuoteForAdmin,
   listAllQuotes,
   listCompanyQuotes,
+  rejectCompany,
   sendQuote,
-  setCompanyStatus,
 } from "./quotes";
 import { quotes } from "./schema";
 
@@ -72,7 +73,7 @@ test("the full flow: request once, approve, quote, revise, accept", async () => 
     (await sendQuote(db, input.id, offer()))!.error,
     /Approve the company/,
   );
-  await setCompanyStatus(db, acme.id, "approved");
+  await approveCompany(db, acme.id);
   assert.equal(await sendQuote(db, input.id, offer()), null);
   const [first] = await listCompanyQuotes(db, acme.id);
   assert.equal(first.totalCents, 275000 + 38000);
@@ -151,5 +152,34 @@ test("a quote cannot be marked sent without a price", async () => {
       .update(quotes)
       .set({ status: "quoted" })
       .where(eq(quotes.companyId, other.id)),
+  );
+});
+test("rejecting a company closes its open requests once and nothing else", async () => {
+  const buyer = await addCompany("rejected");
+  await approveCompany(db, buyer.id);
+  const [accepted, priced, waiting] = [0, 1, 2].map(() => request(buyer));
+  for (const input of [accepted, priced, waiting]) await createQuote(db, input);
+  await sendQuote(db, accepted.id, offer());
+  await sendQuote(db, priced.id, offer());
+  const { quotedAt } = (await getQuoteForAdmin(db, accepted.id))!;
+  const answer = { companyId: buyer.id, accept: true };
+  await answerQuote(db, { ...answer, id: accepted.id, quotedAt: quotedAt! });
+  const otherOpen = (await listCompanyQuotes(db, other.id)).length;
+
+  assert.equal(await rejectCompany(db, buyer.id, "Sorry"), true);
+  assert.equal(await rejectCompany(db, buyer.id, "Again"), false);
+  const saved = await listCompanyQuotes(db, buyer.id);
+  assert.deepEqual(
+    saved.map(({ status, message }) => [status, message]),
+    [
+      ["closed", "Sorry"],
+      ["closed", "Sorry"],
+      ["accepted", "Ships in 5 days"],
+    ],
+  );
+  const untouched = await listCompanyQuotes(db, other.id);
+  assert.equal(
+    untouched.filter((quote) => quote.status === "requested").length,
+    otherOpen,
   );
 });

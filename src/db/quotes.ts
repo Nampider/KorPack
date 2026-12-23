@@ -1,5 +1,4 @@
 import { and, asc, count, desc, eq, gt, inArray, ne } from "drizzle-orm";
-import type { CompanyStatus } from "@/lib/company";
 import { lineCents, type Offer, type Quote, type QuoteItem } from "@/lib/quote";
 import type { Database } from "./products";
 import { companies, quoteItems, quotes, users } from "./schema";
@@ -267,10 +266,38 @@ export async function closeQuote(db: Database, id: string) {
     );
 }
 
-export async function setCompanyStatus(
+export async function approveCompany(db: Database, id: string) {
+  await db
+    .update(companies)
+    .set({ status: "approved" })
+    .where(eq(companies.id, id));
+}
+
+/**
+ * Rejects a company and closes its unanswered requests with a message. Returns
+ * false if it was already rejected, so the buyer is only told once.
+ */
+export async function rejectCompany(
   db: Database,
   id: string,
-  status: CompanyStatus,
-) {
-  await db.update(companies).set({ status }).where(eq(companies.id, id));
+  message: string,
+): Promise<boolean> {
+  return db.transaction(async (tx) => {
+    const changed = await tx
+      .update(companies)
+      .set({ status: "rejected" })
+      .where(and(eq(companies.id, id), ne(companies.status, "rejected")))
+      .returning({ id: companies.id });
+    if (!changed.length) return false;
+    await tx
+      .update(quotes)
+      .set({ status: "closed", message })
+      .where(
+        and(
+          eq(quotes.companyId, id),
+          inArray(quotes.status, ["requested", "quoted"]),
+        ),
+      );
+    return true;
+  });
 }
