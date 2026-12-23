@@ -4,13 +4,13 @@ import { usePathname, useRouter } from "next/navigation";
 import { useStore } from "@/state/store";
 const links = [
   ["/", "Items"],
-  ["/orders", "Past orders"],
+  ["/quotes", "Quotes"],
   ["/contact", "Contact"],
 ];
 export function Header() {
   const pathname = usePathname();
   const router = useRouter();
-  const { cart, user, setCartOpen, ready, search, setSearch } = useStore();
+  const { cart, buyer, setCartOpen, ready, search, setSearch } = useStore();
   return (
     <>
       <a
@@ -51,18 +51,20 @@ export function Header() {
             aria-label="Main navigation"
             className="order-4 -mx-3 flex w-full lg:order-none lg:mx-0 lg:ml-auto lg:w-auto"
           >
-            {[...links, ["/account", user ? "Account" : "Sign in"]].map(
-              ([href, label]) => (
-                <Link
-                  href={href}
-                  key={href}
-                  aria-current={pathname === href ? "page" : undefined}
-                  className={`rounded-lg px-3 py-2 text-sm whitespace-nowrap ${pathname === href ? "font-semibold text-sky-700" : "font-medium text-slate-600 hover:text-sky-700"}`}
-                >
-                  {label}
-                </Link>
-              ),
-            )}
+            {[
+              ...links,
+              ["/account", buyer ? "Account" : "Sign in"],
+              ...(buyer?.isAdmin ? [["/admin", "Admin"]] : []),
+            ].map(([href, label]) => (
+              <Link
+                href={href}
+                key={href}
+                aria-current={pathname === href ? "page" : undefined}
+                className={`rounded-lg px-3 py-2 text-sm whitespace-nowrap ${pathname === href ? "font-semibold text-sky-700" : "font-medium text-slate-600 hover:text-sky-700"}`}
+              >
+                {label}
+              </Link>
+            ))}
           </nav>
           <button
             disabled={!ready}

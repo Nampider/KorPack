@@ -12,7 +12,6 @@ import {
   SAMPLE_SKU,
   unitPrice,
   unitPriceLabel,
-  type FreightTerm,
   type Product,
 } from "@/lib/catalog";
 import { ProductImage } from "./products";
@@ -115,7 +114,7 @@ function ProductDetails({
         <thead>
           <tr className="text-slate-600">
             <th className="py-2 font-medium">Quantity</th>
-            <th className="py-2 text-right font-medium">Price each</th>
+            <th className="py-2 text-right font-medium">Est. price each</th>
           </tr>
         </thead>
         <tbody>
@@ -169,8 +168,8 @@ function ProductDetails({
 }
 export function Overlays() {
   const store = useStore();
-  const { cart, freight, cartOpen, selectedProduct, toast } = store;
-  const totals = cartTotals(cart, freight);
+  const { products, cart, cartOpen, selectedProduct, toast } = store;
+  const totals = cartTotals(products, cart);
   return (
     <>
       <Dialog
@@ -211,7 +210,7 @@ export function Overlays() {
           )}
           <ul className="divide-y divide-slate-200">
             {cart.map((item) => {
-              const p = findProduct(item.sku);
+              const p = findProduct(products, item.sku);
               const name =
                 item.sku === SAMPLE_SKU
                   ? "Sample kit"
@@ -264,40 +263,22 @@ export function Overlays() {
         </div>
         {cart.length > 0 && (
           <div className="space-y-4 border-t border-slate-200 p-6">
-            <div>
-              <label className="field-label" htmlFor="freight">
-                Delivery
-              </label>
-              <select
-                id="freight"
-                value={freight}
-                className="field"
-                onChange={(event) =>
-                  store.setFreight(event.target.value as FreightTerm)
-                }
-              >
-                <option value="FOB Busan">
-                  Busan port (FOB), freight not included
-                </option>
-                <option value="DDP Los Angeles">
-                  Los Angeles (DDP), $420 estimate
-                </option>
-              </select>
-            </div>
             <div className="flex justify-between text-xl font-bold tabular-nums">
-              <span>Total</span>
-              <span>{money(totals.total)}</span>
+              <span>Estimated total</span>
+              <span>{money(totals.subtotal)}</span>
             </div>
-            <button
-              className="primary-button w-full"
-              disabled={!store.ready}
-              onClick={store.saveOrder}
-            >
-              Save order
-            </button>
-            <p className="text-center text-sm text-slate-600">
-              Saved in this browser only. Nothing is sent.
+            <p className="text-sm text-slate-600">
+              {totals.units
+                ? "Freight is not included. We confirm the final cost in your quote."
+                : "Sample kits are free, including shipping."}
             </p>
+            <Link
+              href="/quotes/new"
+              className="primary-button w-full"
+              onClick={() => store.setCartOpen(false)}
+            >
+              Request quote
+            </Link>
           </div>
         )}
       </Dialog>

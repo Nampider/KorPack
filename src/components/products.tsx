@@ -2,13 +2,11 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
-  categories,
   count,
   isValidQuantity,
   lineTotal,
   money,
   neckLabel,
-  products,
   unitPrice,
   unitPriceLabel,
   type Product,
@@ -34,10 +32,11 @@ export function ProductImage({
 }
 
 export function PriceDemo() {
-  const [sku, setSku] = useState(products[0].id);
+  const { products, addItem, ready } = useStore();
+  const [sku, setSku] = useState(products[0]?.id);
   const [wantedQty, setWantedQty] = useState(25000);
-  const { addItem, ready } = useStore();
-  const product = products.find((p) => p.id === sku)!;
+  const product = products.find((p) => p.id === sku);
+  if (!product) return null;
   const qty = Math.max(wantedQty, product.moq);
   return (
     <section className="bg-[#F4F9FE] py-8 lg:py-10">
@@ -102,27 +101,30 @@ export function PriceDemo() {
           <button
             disabled={!ready}
             className="primary-button px-7 py-3.5 text-base"
-            onClick={() => addItem(sku, qty)}
+            onClick={() => addItem(product.id, qty)}
           >
             Add to order
           </button>
         </div>
+        <p className="mt-4 text-sm text-slate-600">
+          Prices are estimates. We confirm the final cost in your quote.
+        </p>
       </div>
     </section>
   );
 }
 
-const filters = [
-  ["all", "All"],
-  ...categories.map((category) => [
-    category,
-    category.split(" & ")[0].replace("Cosmetic ", ""),
-  ]),
-];
-
 export function ItemList() {
   const [category, setCategory] = useState("all");
-  const { search, setSearch } = useStore();
+  const { products, search, setSearch } = useStore();
+  const categories = [...new Set(products.map((p) => p.category))];
+  const filters = [
+    ["all", "All"],
+    ...categories.map((category) => [
+      category,
+      category.split(" & ")[0].replace("Cosmetic ", ""),
+    ]),
+  ];
   const words = search.toLowerCase().split(/\s+/).filter(Boolean);
   const matches = products.filter((p) => {
     const text = [
