@@ -96,6 +96,18 @@ One account can play both the buyer and the admin.
 7. Open **Quotes** and accept it. The status changes to "Accepted".
 8. To test a rejection, send another request, then follow [Reject a company](#reject-a-company). Click **Approve company** afterward to undo it.
 
+## Test the contact form
+
+Messages are private: only admins can read them. Buyers need an account with a verified email to send one.
+
+1. Sign in, open **Contact**, write a message and click **Send message**. You should see "Message sent".
+2. Open **Admin > Messages**. Your message should be there.
+3. Click **Mark as done**. It leaves the **Waiting** list but stays under **All**.
+
+Each account can send 5 messages an hour, so you may see a limit message while testing.
+
+**To show an email address on the Contact page,** set `CONTACT_EMAIL` in `.env`, then restart. Everyone can see it, so use a business address. Leave it blank to show none.
+
 ## Handling real quotes
 
 1. **Check Admin for new requests.** Email is off until you complete the next section.
@@ -107,6 +119,8 @@ One account can play both the buyer and the admin.
 You can send a new price until the buyer answers. They can only accept the latest one.
 
 **Sample kits:** everyone who requests one is marked with a yellow **Sample kit** label, and Admin has a filter for them. The request also shows if that company asked before. Kits ship free, and a request for only a kit just needs your approval.
+
+**Contact messages:** check **Admin > Messages** for new ones. Click the email address to reply from your own email app, then click **Mark as done**.
 
 **Large orders:** the delivery option is not decided yet. The request form says you will agree the delivery method with the buyer.
 
@@ -141,7 +155,7 @@ RESEND_API_KEY=your-key
 EMAIL_FROM=KorPack <quotes@your-domain.com>
 ```
 
-Admins then get an email for new requests and answers, and buyers get one when their quote is ready or their company is rejected. Use an `EMAIL_FROM` address with an inbox you check, because buyers may reply. Send yourself a test quote first: this has not been tested with a real Resend account yet.
+Admins then get an email for new requests, answers and contact messages, and buyers get one when their quote is ready or their company is rejected. Use an `EMAIL_FROM` address with an inbox you check, because buyers may reply. Send yourself a test quote first: this has not been tested with a real Resend account yet.
 
 ## Change products and prices
 
@@ -192,7 +206,8 @@ If a password or key is ever exposed, reset it in Neon, Auth0, or Resend, then u
 - Put the site online, with a separate live database, Auth0 application, and keys. Add the live address to Auth0 and set it as `APP_BASE_URL`.
 - Use a paid Neon plan for longer backups, and test restoring one.
 - Turn on email.
-- Finish the contact form. It does not send anything yet.
+- Connect your own email service in Auth0 too. Its built-in sender is only for testing, and buyers can't request a quote until they verify their email.
+- Improve the "Please verify your email" page. It needs a button to resend the email and a way to continue without signing out.
 - Get your quote terms, privacy policy, and tax setup checked by a professional.
 
 See [architecture](architecture.md) for how the code is organized and what comes next.

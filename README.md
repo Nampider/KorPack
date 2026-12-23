@@ -46,13 +46,14 @@ Tests and builds do not need a database; running the site does.
 - Order drawer: minimum quantities, merged items, volume pricing, and free sample kits. The cart is kept in the browser.
 - `/quotes`: request a quote, then accept or decline it, and request the same items again.
 - `/admin`: staff-only quote pricing, company approval, and sample-kit tracking.
-- `/contact`: validated demo inquiry form and sample-kit action.
+- `/admin/messages`: staff-only list of contact form messages.
+- `/contact`: private message form for verified accounts, optional public email address, and sample-kit action.
 - `/account`: Auth0 sign-up and sign-in, company details, and approval status.
 - Responsive navigation, labeled controls, native modal focus trapping/Escape dismissal, reduced-motion support, and live notifications.
 
 ## Demo boundaries
 
-Products, accounts, and quotes are stored in the database. The contact form is still a preview and sends nothing. Payment happens outside the site. The cart uses the `korpack.demo.v1` localStorage key; lines are dropped if their product is no longer available in that quantity.
+Products, accounts, quotes, and contact messages are stored in the database. Payment happens outside the site. The cart uses the `korpack.demo.v1` localStorage key; lines are dropped if their product is no longer available in that quantity.
 
 Product prices, shipping, company relationships, certifications, contact details, and fulfillment claims come from the supplied mockup and are unverified sample content. The app displays a preview notice in the footer and disables indexing. Replace/verify this content and finish the remaining backend phases before production launch. Freight is never estimated; staff enter it in each quote.
 

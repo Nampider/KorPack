@@ -1,6 +1,7 @@
 "use server";
 import { refresh } from "next/cache";
 import { getDb } from "@/db";
+import { setMessageDone } from "@/db/messages";
 import {
   approveCompany,
   closeQuote,
@@ -61,6 +62,14 @@ export async function submitOffer(
   );
   refresh();
   return { message: deliveryNote(emailed, quote.buyer.email) };
+}
+
+export async function markMessage(id: string, done: boolean): Promise<void> {
+  if (!(await getAccount())?.isAdmin) throw new Error("Not allowed");
+  if (!/^[0-9a-f-]{36}$/i.test(String(id)) || typeof done !== "boolean")
+    throw new Error("Unknown message");
+  await setMessageDone(getDb(), id, done);
+  refresh();
 }
 
 export async function close(id: string): Promise<void> {
