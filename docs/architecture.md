@@ -23,8 +23,8 @@ src/
     page.tsx           Home
     catalog/           Redirect to the home item list
     quotes/            Request a quote, history, accept or decline
-    admin/             Staff-only pricing and company approval
-    contact/           Quote/sample inquiry
+    admin/             Staff-only pricing, company approval, and messages
+    contact/           Contact form for verified accounts, and sample kits
     account/           Sign-in, company details, approval status
   components/          Page sections, header/footer, price demo, item list, dialogs
   data/                Sample products (database seed)
@@ -33,6 +33,7 @@ src/
     products.ts        Product queries, independent of the connection
     accounts.ts        Buyer and company queries
     quotes.ts          Quote queries, split into buyer and staff-only
+    messages.ts        Contact messages and their hourly limit
     index.ts           Server-only connection pool and data access
     seed.ts            Adds missing sample products
   lib/
@@ -41,6 +42,7 @@ src/
     auth0.ts           Auth0 client, or null when not configured
     account.ts         The signed-in buyer; use for every account check
     company.ts         Company form validation
+    contact.ts         Contact form validation
     quote.ts           Quote pricing, expiry, and form parsing
     email.ts           Resend email, off when not configured
     catalog.test.ts    Domain and persistence regression tests
@@ -63,7 +65,8 @@ Keep one Next.js application initially. A separate microservice backend is unnec
 - **Managed authentication:** Auth0 (Okta's customer identity product) handles signup, login, and passwords. Users, companies, and approval status are in our database, linked by Auth0 user ID and saved when the buyer submits their company details. Each signup creates its own pending company; users never join an existing one by typing its name. Invitations and admin roles are still to do. Company authorization must be enforced on the server for every order and account operation.
 - **Next.js server endpoints/actions:** validate requests, recompute authoritative pricing, verify MOQs and stock, and persist draft/submitted orders transactionally. Client totals are display estimates only.
 - **Object storage:** product photos, CAD/spec sheets, certification documents, and purchase-order attachments; private signed access where needed.
-- **Transactional email:** Resend alerts staff to new requests and answers, and buyers to new prices. Email is best-effort; the database is the record. Still to do: contact form delivery with rate limiting and spam protection.
+- **Transactional email:** Resend alerts staff to new requests and answers, and buyers to new prices. Email is best-effort; the database is the record. Contact messages are saved first, then emailed to staff the same way.
+- **Contact messages:** private messages to staff, not a forum. Only signed-in buyers with a verified email can send them, at most 5 an hour per account. The reply address comes from the account, not the form. `CONTACT_EMAIL` is shown to everyone when set.
 - **Seller:** the US company sells every order at launch, in USD. Each quote records its selling company and currency so Korean sales can be added later.
 - **Payments/ERP:** recommended: bank transfer for the pilot, then hosted invoices from a payment provider. B2B quote approval, invoice payment, and Net-30 credit terms do not require a card checkout in this frontend phase.
 

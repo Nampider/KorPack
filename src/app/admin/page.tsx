@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AdminNav } from "@/components/admin-nav";
 import { formatDate, QuoteBadges } from "@/components/quote-details";
 import { getDb } from "@/db";
 import { listAllQuotes, type QuoteFilter } from "@/db/quotes";
@@ -29,6 +30,7 @@ export default async function AdminPage({
     <section className="py-10 sm:py-14">
       <div className="page-width">
         <div className="mx-auto max-w-4xl">
+          <AdminNav current="/admin" />
           <h1 className="page-title">Quote requests</h1>
           {!emailIsOn() && (
             <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">

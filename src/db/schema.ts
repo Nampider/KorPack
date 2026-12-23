@@ -169,3 +169,22 @@ export const quoteItems = pgTable(
     check("quote_items_quantity_positive", sql`${table.quantity} > 0`),
   ],
 );
+
+/** Private messages to KorPack from signed-in buyers. */
+export const messages = pgTable(
+  "messages",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    company: text().notNull(),
+    email: text().notNull(),
+    message: text().notNull(),
+    /** The sender's Auth0 ID. They may not have a company or user record yet. */
+    sender: text().notNull(),
+    /** Null while the message is waiting for KorPack. */
+    doneAt: timestamp("done_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("messages_created_at").on(table.createdAt)],
+);
