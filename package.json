@@ -12,7 +12,7 @@
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "tsx src/db/seed.ts",
     "db:studio": "drizzle-kit studio",
-    "format": "prettier --write src drizzle.config.ts docs/architecture.md README.md package.json tsconfig.json postcss.config.mjs"
+    "format": "prettier --write src drizzle.config.ts docs/architecture.md docs/setup-guide.md README.md package.json tsconfig.json postcss.config.mjs"
   },
   "dependencies": {
     "@auth0/nextjs-auth0": "^4.35.0",

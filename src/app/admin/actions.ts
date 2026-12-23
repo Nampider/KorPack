@@ -2,10 +2,11 @@
 import { refresh } from "next/cache";
 import { getDb } from "@/db";
 import {
+  approveCompany,
   closeQuote,
   getQuoteForAdmin,
+  rejectCompany,
   sendQuote,
-  setCompanyStatus,
 } from "@/db/quotes";
 import { getAccount } from "@/lib/account";
 import { money } from "@/lib/catalog";
@@ -23,6 +24,13 @@ async function loadForAdmin(id: string) {
   const quote = await getQuoteForAdmin(getDb(), id);
   if (!quote) throw new Error("Quote not found");
   return quote;
+}
+
+function deliveryNote(emailed: boolean, email: string) {
+  if (emailed) return `Emailed ${email}.`;
+  return emailIsOn()
+    ? "Saved, but the email failed. Please contact the buyer yourself."
+    : "The buyer can see this in their account, but email is off, so please tell them yourself.";
 }
 
 export async function submitOffer(
@@ -52,13 +60,7 @@ export async function submitOffer(
     ].join("\n"),
   );
   refresh();
-  return {
-    message: emailed
-      ? `Sent to ${quote.buyer.email}.`
-      : emailIsOn()
-        ? "Saved, but the email failed. Please contact the buyer yourself."
-        : "Saved. The buyer can see it in their account, but no email was sent.",
-  };
+  return { message: deliveryNote(emailed, quote.buyer.email) };
 }
 
 export async function close(id: string): Promise<void> {
@@ -67,13 +69,30 @@ export async function close(id: string): Promise<void> {
   refresh();
 }
 
-export async function reviewCompany(
-  id: string,
-  status: "approved" | "rejected",
-): Promise<void> {
+export async function approveBuyer(id: string): Promise<void> {
   const quote = await loadForAdmin(id);
-  if (status !== "approved" && status !== "rejected")
-    throw new Error("Unknown status");
-  await setCompanyStatus(getDb(), quote.company.id, status);
+  await approveCompany(getDb(), quote.company.id);
   refresh();
+}
+
+export async function rejectBuyer(
+  id: string,
+  _previous: AdminResult,
+  data: FormData,
+): Promise<AdminResult> {
+  const quote = await loadForAdmin(id);
+  const message = String(data.get("message") ?? "").trim();
+  if (!message || message.length > 2000)
+    return { error: "Enter a message of up to 2,000 characters." };
+  const changed = await rejectCompany(getDb(), quote.company.id, message);
+  refresh();
+  if (!changed) return { message: "This company was already rejected." };
+  const emailed = await sendEmail(
+    [quote.buyer.email],
+    "An update on your KorPack request",
+    `${message}\n\nSee your requests: ${siteLink("/quotes")}`,
+  );
+  return {
+    message: `Company rejected. ${deliveryNote(emailed, quote.buyer.email)}`,
+  };
 }

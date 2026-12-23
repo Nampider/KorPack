@@ -73,7 +73,8 @@ export default async function QuotesPage() {
                         total={money(quote.totalCents! / 100)}
                       />
                     ) : (
-                      quote.status !== "requested" && (
+                      quote.status !== "requested" &&
+                      account.company?.status !== "rejected" && (
                         <ReorderButton
                           number={quote.number}
                           includesSample={quote.includesSample}

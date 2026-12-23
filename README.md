@@ -28,27 +28,7 @@ npm start
 
 Tests and builds do not need a database; running the site does.
 
-## Setting up sign-in
-
-The site runs without Auth0, with accounts switched off. To turn them on:
-
-1. In Auth0, create a **Regular Web Application**.
-2. In its settings, add `http://localhost:3000/auth/callback` to Allowed Callback URLs and `http://localhost:3000` to Allowed Logout URLs.
-3. Copy its domain, client ID, and client secret into `.env`, and generate `AUTH0_SECRET` as described in `.env.example`.
-4. Restart the server.
-
-Buyers can browse and fill a cart without an account.
-
-## Handling quotes
-
-1. Set `ADMIN_EMAILS` in `.env` to the email you sign in with, then restart. An **Admin** link appears after you sign in. The email must be verified.
-2. Open a request, check that the buyer really represents the company, and approve it.
-3. Enter final prices and freight, then send. Quotes are valid for 14 days unless you change it. You can send a new price until the buyer answers.
-4. Once a quote is accepted, invoice the buyer outside the site.
-
-Requests with a free sample kit are marked and have their own filter. Kits ship free; a request for only a kit is approved without a quote.
-
-Email is off until `RESEND_API_KEY` and `EMAIL_FROM` are set. Until then, check the admin page and contact buyers yourself.
+**See the [setup guide](docs/setup-guide.md)** for step-by-step instructions: Neon, Auth0 sign-in, admin access, email, testing the full quote flow, handling quotes, and fixing common problems.
 
 ## Managing products
 

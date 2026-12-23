@@ -6,11 +6,12 @@ import {
   QuoteBadges,
   QuoteLines,
 } from "@/components/quote-details";
+import { RejectCompany } from "@/components/reject-company";
 import { getDb } from "@/db";
 import { getQuoteForAdmin } from "@/db/quotes";
 import { getAccount } from "@/lib/account";
 import type { CompanyStatus } from "@/lib/company";
-import { close, reviewCompany } from "../actions";
+import { approveBuyer, close } from "../actions";
 
 export const metadata = { title: "Quote request" };
 
@@ -84,18 +85,15 @@ export default async function AdminQuotePage({
                 </div>
               ))}
             </dl>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {company.status !== "approved" && (
-                <form action={reviewCompany.bind(null, id, "approved")}>
-                  <button className="primary-button">Approve company</button>
-                </form>
-              )}
-              {company.status !== "rejected" && (
-                <form action={reviewCompany.bind(null, id, "rejected")}>
-                  <button className="secondary-button">Reject company</button>
-                </form>
-              )}
-            </div>
+            {company.status !== "approved" && (
+              <form action={approveBuyer.bind(null, id)} className="mt-4">
+                <button className="primary-button">Approve company</button>
+              </form>
+            )}
+            <RejectCompany
+              quoteId={id}
+              rejected={company.status === "rejected"}
+            />
           </div>
 
           {open && (
