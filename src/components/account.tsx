@@ -1,58 +1,79 @@
-"use client";
-import type { FormEvent } from "react";
-import { useRouter } from "next/navigation";
-import { useStore } from "@/state/store";
-import { Field } from "./contact";
-export function Account() {
-  const { user, setUser, notify } = useStore();
-  const router = useRouter();
-  function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    setUser({
-      name: "Demo buyer",
-      company: String(data.get("company")),
-      email: String(data.get("email")),
-    });
-    notify("Signed in for this visit. No account was created.");
-    router.push("/");
-  }
+import type { Account as BuyerAccount } from "@/lib/account";
+import type { CompanyStatus } from "@/lib/company";
+import { CompanyForm } from "./company-form";
+import { SignIn, VerifyEmail } from "./sign-in";
+
+const statusText: Record<CompanyStatus, string> = {
+  pending: "We’re reviewing your company.",
+  approved: "Your company is approved.",
+  rejected: "We couldn’t approve your company. Please contact us.",
+};
+
+export function Account({
+  account,
+  signInAvailable,
+}: {
+  account: BuyerAccount | null;
+  signInAvailable: boolean;
+}) {
   return (
     <section className="py-10 sm:py-14">
       <div className="page-width">
         <div className="mx-auto max-w-md">
-          {user ? (
-            <>
-              <h1 className="page-title">Account</h1>
-              <p className="mt-4 font-semibold break-words">{user.company}</p>
-              <p className="break-all text-slate-600">{user.email}</p>
-              <button
-                className="secondary-button mt-6"
-                onClick={() => {
-                  setUser(null);
-                  notify("Signed out.");
-                }}
-              >
-                Sign out
-              </button>
-            </>
-          ) : (
-            <>
-              <h1 className="page-title">Sign in</h1>
-              <p className="mt-2 text-slate-600">
-                This is a preview. Use made-up details; no password needed.
-              </p>
-              <form className="mt-8 space-y-5" onSubmit={submit}>
-                <Field label="Company" name="company" required />
-                <Field label="Email" name="email" type="email" required />
-                <button className="primary-button" type="submit">
-                  Sign in
-                </button>
-              </form>
-            </>
+          {account ? <SignedIn account={account} /> : null}
+          {!account && (
+            <SignIn
+              title="Your account"
+              available={signInAvailable}
+              returnTo="/account"
+            >
+              Sign in, or create an account for your company. You can browse
+              items and prices without one.
+            </SignIn>
           )}
         </div>
       </div>
     </section>
+  );
+}
+
+function SignedIn({ account }: { account: BuyerAccount }) {
+  const { identity, company, emailVerified } = account;
+  return (
+    <>
+      <h1 className="page-title">
+        {company ? "Account" : "Tell us about your company"}
+      </h1>
+      <p className="mt-2 break-all text-slate-600">
+        Signed in as {identity.email}
+      </p>
+      {!emailVerified && <VerifyEmail />}
+      {company ? (
+        <>
+          <p role="status" className="mt-6 font-semibold">
+            {statusText[company.status]}
+          </p>
+          <dl className="mt-6 space-y-4">
+            {[
+              ["Company", company.name],
+              ["Phone", company.phone],
+              ["Delivery address", company.deliveryAddress],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-sm text-slate-600">{label}</dt>
+                <dd className="font-medium break-words whitespace-pre-line">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      ) : (
+        <CompanyForm />
+      )}
+      <a className="secondary-button mt-8" href="/auth/logout">
+        Sign out
+      </a>
+    </>
   );
 }

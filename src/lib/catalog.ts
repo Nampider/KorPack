@@ -1,8 +1,5 @@
-import productData from "@/data/products.json";
-
 export interface PriceTier {
   min: number;
-  max: number;
   price: number;
 }
 export interface Product {
@@ -27,21 +24,9 @@ export interface CartItem {
   sku: string;
   qty: number;
 }
-export type FreightTerm = "FOB Busan" | "DDP Los Angeles";
-export interface Order {
-  poNumber: string;
-  date: string;
-  status: string;
-  destination: string;
-  items: CartItem[];
-  freight: FreightTerm;
-  total: number;
-}
-export const products: Product[] = productData;
 export const SAMPLE_SKU = "KP-SAMPLE-KIT";
-export const categories = [...new Set(products.map((p) => p.category))];
-export const neckSizes = [...new Set(products.map((p) => p.neck))];
-export const findProduct = (sku: string) => products.find((p) => p.id === sku);
+export const findProduct = (products: Product[], sku: string) =>
+  products.find((p) => p.id === sku);
 export const money = (amount: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
     amount,
@@ -70,14 +55,14 @@ export function lineTotal(product: Product, qty: number) {
 export function palletsFor(product: Product, qty: number) {
   return Math.ceil(Math.ceil(qty / product.caseQty) / product.palletCases);
 }
-export function cartTotals(items: CartItem[], freight: FreightTerm) {
+export function cartTotals(products: Product[], items: CartItem[]) {
   let subtotalCents = 0,
     savingsCents = 0,
     units = 0,
     pallets = 0;
   for (const item of items) {
     if (item.sku === SAMPLE_SKU) continue;
-    const product = findProduct(item.sku);
+    const product = findProduct(products, item.sku);
     if (!product) continue;
     const cents = Math.round(lineTotal(product, item.qty) * 100);
     subtotalCents += cents;
@@ -87,17 +72,15 @@ export function cartTotals(items: CartItem[], freight: FreightTerm) {
     units += item.qty;
     pallets += palletsFor(product, item.qty);
   }
-  const shipping = freight === "DDP Los Angeles" && units > 0 ? 420 : 0;
   return {
     subtotal: subtotalCents / 100,
     savings: savingsCents / 100,
     units,
     pallets,
-    shipping,
-    total: subtotalCents / 100 + shipping,
   };
 }
 export function addCartItem(
+  products: Product[],
   cart: CartItem[],
   sku: string,
   qty: number,
@@ -106,8 +89,9 @@ export function addCartItem(
     return cart.some((item) => item.sku === sku)
       ? cart
       : [...cart, { sku, qty: 1 }];
-  const product = findProduct(sku);
-  if (!product || !isValidQuantity(product, qty))
+  const product = findProduct(products, sku);
+  if (!product) throw new Error("This item is no longer available.");
+  if (!isValidQuantity(product, qty))
     throw new Error(
       "Enter a whole quantity at or above the minimum order (maximum 10 million).",
     );
@@ -119,4 +103,30 @@ export function addCartItem(
         item.sku === sku ? { sku, qty: item.qty + qty } : item,
       )
     : [...cart, { sku, qty }];
+}
+
+const record = (value: unknown): value is Record<string, unknown> =>
+  !!value && typeof value === "object" && !Array.isArray(value);
+/** Checks the shape only. Use canOrder to check against the catalog. */
+export function validItems(value: unknown): value is CartItem[] {
+  if (!Array.isArray(value) || value.length > 100) return false;
+  const seen = new Set<string>();
+  return value.every((item) => {
+    if (
+      !record(item) ||
+      typeof item.sku !== "string" ||
+      typeof item.qty !== "number" ||
+      !Number.isSafeInteger(item.qty) ||
+      item.qty < 1 ||
+      seen.has(item.sku)
+    )
+      return false;
+    seen.add(item.sku);
+    return item.sku !== SAMPLE_SKU || item.qty === 1;
+  });
+}
+export function canOrder(products: Product[], item: CartItem) {
+  if (item.sku === SAMPLE_SKU) return true;
+  const product = findProduct(products, item.sku);
+  return !!product && isValidQuantity(product, item.qty);
 }

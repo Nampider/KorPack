@@ -7,21 +7,33 @@
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test src/lib/*.test.ts",
-    "format": "prettier --write src docs/architecture.md README.md package.json tsconfig.json postcss.config.mjs"
+    "test": "node --import tsx --test src/lib/*.test.ts src/db/*.test.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx src/db/seed.ts",
+    "db:studio": "drizzle-kit studio",
+    "format": "prettier --write src drizzle.config.ts docs/architecture.md README.md package.json tsconfig.json postcss.config.mjs"
   },
   "dependencies": {
+    "@auth0/nextjs-auth0": "^4.35.0",
     "@fontsource/inter": "^5.2.0",
     "@fontsource/jetbrains-mono": "^5.2.0",
+    "drizzle-orm": "^0.45.4",
     "next": "^16.0.0",
+    "pg": "^8.23.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@next/env": "^16.5.3",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^24.0.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "drizzle-kit": "^0.31.11",
     "postcss": "^8.5.0",
     "prettier": "^3.10.2",
     "tailwindcss": "^4.1.0",

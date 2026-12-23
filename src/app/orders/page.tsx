@@ -1,5 +1,4 @@
-import { Orders } from "@/components/orders";
-export const metadata = { title: "Past orders" };
+import { redirect } from "next/navigation";
 export default function OrdersPage() {
-  return <Orders />;
+  redirect("/quotes");
 }

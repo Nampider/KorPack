@@ -82,11 +82,15 @@ export function Field({
   name,
   type = "text",
   required = false,
+  autoComplete,
+  defaultValue,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
+  autoComplete?: string;
+  defaultValue?: string;
 }) {
   return (
     <div>
@@ -99,6 +103,8 @@ export function Field({
         type={type}
         required={required}
         maxLength={200}
+        autoComplete={autoComplete}
+        defaultValue={defaultValue}
         className="field"
       />
     </div>
