@@ -63,6 +63,17 @@ Auth0 is Okta's login service for customers. It stores passwords, so KorPack nev
 node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 ```
 
+### Turn on the "Resend email" button (optional)
+
+Buyers must verify their email before they can request a quote or send a message. This button lets them ask for a new link. It needs its own Auth0 application, because it uses a powerful permission that sign-in shouldn't have.
+
+1. Go to **Applications > Create Application**, name it `KorPack resend` and choose **Machine to Machine Applications**.
+2. Choose **Auth0 Management API**, select only the `update:users` permission and authorize it.
+3. Copy its **Client ID** and **Client Secret** from **Settings** into `.env` as `AUTH0_RESEND_CLIENT_ID` and `AUTH0_RESEND_CLIENT_SECRET`.
+4. Run `npm run db:migrate`, then restart the site.
+
+`update:users` lets this application change any user, so keep its secret as safe as your other keys. Each account can resend 3 times an hour. Until this is set up, the button is hidden.
+
 ## 4. Choose who is an admin
 
 In `.env`, set `ADMIN_EMAILS` to the email you sign in to KorPack with. Separate several with commas:
@@ -193,7 +204,8 @@ Stop the site before running `npm ci`.
 | "Accounts aren't available yet"  | Fill in all the `AUTH0_` lines in `.env`, then restart.                                     |
 | "Callback URL mismatch"          | Add `http://localhost:3000/auth/callback` to Allowed Callback URLs in Auth0.                |
 | No **Admin** link                | Check that `ADMIN_EMAILS` matches your sign-in email and that it is verified. Then restart. |
-| "Please verify your email"       | Click the link in Auth0's email, then sign out and back in.                                 |
+| "Verify your email"              | Click the link in Auth0's email, then click **I've verified my email**.                     |
+| "We couldn't send the email"     | Read the error in the terminal, then check the two `AUTH0_RESEND_` lines and permission.    |
 | `sslmode` security warning       | In `.env`, change `sslmode=require` to `sslmode=verify-full`, then restart.                 |
 | Port 3000 is already in use      | Stop the other copy of the site with `Ctrl+C` in its terminal.                              |
 | Settings seem to be ignored      | Save `.env`, check that it is in the main KorPack folder, then restart.                     |
@@ -207,7 +219,7 @@ If a password or key is ever exposed, reset it in Neon, Auth0, or Resend, then u
 - Use a paid Neon plan for longer backups, and test restoring one.
 - Turn on email.
 - Connect your own email service in Auth0 too. Its built-in sender is only for testing, and buyers can't request a quote until they verify their email.
-- Improve the "Please verify your email" page. It needs a button to resend the email and a way to continue without signing out.
+- Turn on the [Resend email button](#turn-on-the-resend-email-button-optional) for the live Auth0 application too.
 - Get your quote terms, privacy policy, and tax setup checked by a professional.
 
 See [architecture](architecture.md) for how the code is organized and what comes next.

@@ -1,7 +1,8 @@
 import type { Account as BuyerAccount } from "@/lib/account";
 import type { CompanyStatus } from "@/lib/company";
 import { CompanyForm } from "./company-form";
-import { SignIn, VerifyEmail } from "./sign-in";
+import { SignIn } from "./sign-in";
+import { VerifyEmail } from "./verify-email";
 
 const statusText: Record<CompanyStatus, string> = {
   pending: "We’re reviewing your company.",
@@ -47,7 +48,7 @@ function SignedIn({ account }: { account: BuyerAccount }) {
       <p className="mt-2 break-all text-slate-600">
         Signed in as {identity.email}
       </p>
-      {!emailVerified && <VerifyEmail />}
+      {!emailVerified && <VerifyEmail email={identity.email} />}
       {company ? (
         <>
           <p role="status" className="mt-6 font-semibold">

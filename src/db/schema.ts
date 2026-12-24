@@ -188,3 +188,16 @@ export const messages = pgTable(
   },
   (table) => [index("messages_created_at").on(table.createdAt)],
 );
+
+/** Recent "Resend email" clicks, kept for an hour to limit repeats. */
+export const verificationEmails = pgTable(
+  "verification_emails",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    auth0Id: text("auth0_id").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (table) => [index("verification_emails_auth0_id").on(table.auth0Id)],
+);
