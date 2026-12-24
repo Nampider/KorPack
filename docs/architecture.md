@@ -33,6 +33,7 @@ src/
     products.ts        Product queries, independent of the connection
     accounts.ts        Buyer and company queries
     quotes.ts          Quote queries, split into buyer and staff-only
+    verification.ts    Hourly limit for resending verification emails
     messages.ts        Contact messages and their hourly limit
     index.ts           Server-only connection pool and data access
     seed.ts            Adds missing sample products
@@ -44,6 +45,7 @@ src/
     company.ts         Company form validation
     contact.ts         Contact form validation
     quote.ts           Quote pricing, expiry, and form parsing
+    verification.ts    Asks Auth0 to resend a verification email
     email.ts           Resend email, off when not configured
     catalog.test.ts    Domain and persistence regression tests
   proxy.ts             Auth0 login, logout, and callback routes
@@ -66,6 +68,7 @@ Keep one Next.js application initially. A separate microservice backend is unnec
 - **Next.js server endpoints/actions:** validate requests, recompute authoritative pricing, verify MOQs and stock, and persist draft/submitted orders transactionally. Client totals are display estimates only.
 - **Object storage:** product photos, CAD/spec sheets, certification documents, and purchase-order attachments; private signed access where needed.
 - **Transactional email:** Resend alerts staff to new requests and answers, and buyers to new prices. Email is best-effort; the database is the record. Contact messages are saved first, then emailed to staff the same way.
+- **Email verification:** Auth0 sends the link and records the result. The session only learns about it at sign-in, so "I've verified my email" sends the buyer through sign-in again. Resending uses a separate Auth0 application with `update:users`, and the Management API needs the tenant's own domain: if you add a custom Auth0 domain, give `lib/verification.ts` the original one.
 - **Contact messages:** private messages to staff, not a forum. Only signed-in buyers with a verified email can send them, at most 5 an hour per account. The reply address comes from the account, not the form. `CONTACT_EMAIL` is shown to everyone when set.
 - **Seller:** the US company sells every order at launch, in USD. Each quote records its selling company and currency so Korean sales can be added later.
 - **Payments/ERP:** recommended: bank transfer for the pilot, then hosted invoices from a payment provider. B2B quote approval, invoice payment, and Net-30 credit terms do not require a card checkout in this frontend phase.

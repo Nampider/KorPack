@@ -1,5 +1,6 @@
 import { ContactForm, SampleKit } from "@/components/contact";
-import { SignIn, VerifyEmail } from "@/components/sign-in";
+import { SignIn } from "@/components/sign-in";
+import { VerifyEmail } from "@/components/verify-email";
 import { getAccount } from "@/lib/account";
 import { auth0 } from "@/lib/auth0";
 
@@ -26,7 +27,7 @@ export default async function ContactPage() {
               {account.emailVerified ? (
                 <ContactForm askCompany={!account.company} />
               ) : (
-                <VerifyEmail />
+                <VerifyEmail email={account.identity.email} />
               )}
             </>
           )}

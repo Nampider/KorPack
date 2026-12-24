@@ -1,6 +1,7 @@
 import { CompanyForm } from "@/components/company-form";
 import { QuoteForm } from "@/components/quote-form";
-import { SignIn, VerifyEmail } from "@/components/sign-in";
+import { SignIn } from "@/components/sign-in";
+import { VerifyEmail } from "@/components/verify-email";
 import { getAccount, type Account } from "@/lib/account";
 import { auth0 } from "@/lib/auth0";
 
@@ -22,7 +23,7 @@ function Step({ account }: { account: Account }) {
     <>
       <h1 className="page-title">Request a quote</h1>
       {!emailVerified ? (
-        <VerifyEmail />
+        <VerifyEmail email={account.identity.email} />
       ) : company.status === "rejected" ? (
         <p className="mt-4 text-slate-600">
           We couldn’t approve your company. Please contact us.

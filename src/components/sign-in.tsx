@@ -38,12 +38,3 @@ export function SignIn({
     </>
   );
 }
-
-export function VerifyEmail() {
-  return (
-    <p className="mt-4 rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
-      Please verify your email using the link we sent you, then sign out and
-      sign in again.
-    </p>
-  );
-}
